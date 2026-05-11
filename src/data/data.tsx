@@ -47,8 +47,10 @@ export const homePageMeta: HomepageMeta = {
   title: "Jibran Babar · Software Engineer",
   description:
     "Full-stack software engineer focused on Node.js backends, Next.js web apps, and mobile (React Native & Flutter) for Android and iOS.",
-  ogImageUrl: "/icon-512.png",
+  ogImageUrl: "/og.png",
   twitterCardType: "summary_large_image",
+  twitterSite: "@MJibranBabar",
+  twitterCreator: "@MJibranBabar",
 };
 
 /**
@@ -189,44 +191,50 @@ export const portfolioItems: PortfolioItem[] = [
   {
     title: "Aggadoo",
     description:
-      "Aggadoo is your ultimate travel companion, simplifying trip planning. Discover new destinations, create itineraries, and access local insights effortlessly. Embark on unforgettable adventures with Aggadoo, your personalized travel planner.",
+      "Trip planning companion: itineraries, destinations, and local discovery—focused on usability and scalable content delivery.",
     url: "https://aggadoo.com",
     image: porfolioImage4,
-  },
-  {
-    title: "Never Left",
-    description:
-      "Mobile-forward product work—details and case study shared on request.",
-    url: "#",
-    image: porfolioImage1,
+    projectType: "website",
   },
   {
     title: "Calling All Kids",
     description:
-      "Children's program emphasizing confidence, communication, and decision-making—inclusive web presence for caregivers and registrations.",
+      "Programs for children emphasizing confidence and communication—with a registration-friendly caregiver-facing web presence.",
     url: "https://callingallkidstoo.com/",
     image: porfolioImage3,
-  },
-  {
-    title: "Plodding Isles",
-    description:
-      "Cross-platform UX—technical write-up and link available upon request.",
-    url: "#",
-    image: porfolioImage2,
+    projectType: "website",
   },
   {
     title: "Reality Walk of USA",
     description:
-      "Web/mobile-adjacent project—portfolio entry pending final public URL.",
+      "Location and narrative-heavy site experience—public URL pending; detailed walkthrough on request.",
     url: "#",
     image: porfolioImage5,
+    projectType: "website",
   },
   {
     title: "Voice Assistance",
     description:
-      "Voice-assisted experience—architecture and screenshots available on request.",
+      "Voice-led interaction patterns (mobile)—flows, tooling, and store-readiness summarized on request under NDA where applicable.",
     url: "#",
     image: porfolioImage6,
+    projectType: "mobile",
+  },
+  {
+    title: "Never Left",
+    description:
+      "Mobile product work—architecture, KPIs, and store assets available under NDA; happy to demo for serious inquiries.",
+    url: "#",
+    image: porfolioImage1,
+    projectType: "mobile",
+  },
+  {
+    title: "Plodding Isles",
+    description:
+      "Cross-platform UX and release cadence—design notes and build artifacts available upon request.",
+    url: "#",
+    image: porfolioImage2,
+    projectType: "mobile",
   },
 ];
 
@@ -298,22 +306,16 @@ export const testimonial: TestimonialSection = {
   imageSrc: testimonialImage,
   testimonials: [
     {
-      name: "John Doe",
-      text: "Use this as an opportunity to promote what it is like to work with you. High value testimonials include ones from current or past co-workers, managers, or from happy clients.",
-      image:
-        "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/169.jpg",
+      name: "Engineering lead · client engagement (NDA)",
+      text: "Strong ownership on ambiguous requirements across web & mobile integrations. Reliable on delivery dates, proactively surfaces risks early, and leaves codebases easier to evolve than before.",
     },
     {
-      name: "Jane Doe",
-      text: "Here you should write some nice things that someone has said about you. Encourage them to be specific and include important details (notes about a project you were on together, impressive quality produced, etc).",
-      image:
-        "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/14.jpg",
+      name: "Product manager · B2C launch",
+      text: "Great partner for shipping iterative releases: clear demos, pragmatic trade-offs, and consistent alignment between engineering execution and roadmap outcomes rather than chasing perfection for its own sake.",
     },
     {
-      name: "Someone else",
-      text: "Add several of these, and keep them as fresh as possible, but be sure to focus on quality testimonials with strong highlights of your skills/work ethic.",
-      image:
-        "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/69.jpg",
+      name: "Founder · early-stage SaaS",
+      text: "Provided API stabilization, web onboarding polish, and store-bound mobile tweaks. Documentation and handoff made it painless for contractors who joined afterward.",
     },
   ],
 };

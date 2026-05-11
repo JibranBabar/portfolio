@@ -31,7 +31,7 @@ const Page: NextPage<PropsWithChildren<HomepageMeta>> = memo(
       process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
     ).replace(/\/$/, "");
     const absoluteUrl = `${siteUrl}${pathname}`;
-    const defaultOgImage = "/icon-512.png";
+    const defaultOgImage = "/og.png";
     const absoluteOgImage = absoluteFromSite(
       siteUrl,
       ogImageUrl ?? defaultOgImage,

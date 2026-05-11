@@ -8,6 +8,12 @@ interface FormData {
   message: string;
 }
 
+type ContactApiResponse =
+  | { ok: true }
+  | { ok: false; fallback: boolean; reason: string };
+
+const MAX_MESSAGE = 3000;
+
 const ContactForm: FC = memo(() => {
   const defaultData = useMemo(
     () => ({
@@ -19,6 +25,10 @@ const ContactForm: FC = memo(() => {
   );
 
   const [data, setData] = useState<FormData>(defaultData);
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const onChange = useCallback(
     <T extends HTMLInputElement | HTMLTextAreaElement>(
@@ -30,23 +40,78 @@ const ContactForm: FC = memo(() => {
     [],
   );
 
+  const openMailtoFallback = useCallback(() => {
+    const subject = `[Portfolio] Message from ${data.name}`;
+    const bodyLines = [
+      `From: ${data.name}`,
+      `Email: ${data.email}`,
+      "",
+      data.message,
+    ];
+
+    const mailtoUrl = `mailto:${CONTACT_INBOX_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
+    window.location.href = mailtoUrl;
+  }, [data]);
+
   const handleSendMessage = useCallback(
     async (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
 
-      const subject = `[Portfolio] Message from ${data.name}`;
-      const bodyLines = [
-        `From: ${data.name}`,
-        `Email: ${data.email}`,
-        "",
-        data.message,
-      ];
+      setErrorMessage(null);
+      setStatus("submitting");
 
-      const mailtoUrl = `mailto:${CONTACT_INBOX_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+      try {
+        const apiResponse = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
 
-      window.location.href = mailtoUrl;
+        let payload: ContactApiResponse | undefined;
+        try {
+          payload = (await apiResponse.json()) as ContactApiResponse;
+        } catch {
+          payload = undefined;
+        }
+
+        if (payload?.ok) {
+          setStatus("success");
+          setData(defaultData);
+          return;
+        }
+
+        if (payload && "fallback" in payload && payload.fallback) {
+          openMailtoFallback();
+          setStatus("idle");
+          return;
+        }
+
+        setStatus("error");
+
+        switch (payload?.reason) {
+          case "invalid_name":
+            setErrorMessage("Please enter a valid name.");
+            break;
+          case "invalid_email":
+            setErrorMessage("Please enter a valid email address.");
+            break;
+          case "invalid_message":
+            setErrorMessage(
+              `Message should be meaningful (10–${MAX_MESSAGE} characters).`,
+            );
+            break;
+          default:
+            setErrorMessage(
+              "Could not submit the form. Configure Resend / Formspree (see README) or use Email below.",
+            );
+        }
+      } catch {
+        openMailtoFallback();
+        setStatus("idle");
+      }
     },
-    [data],
+    [data, defaultData, openMailtoFallback],
   );
 
   const inputClasses =
@@ -58,6 +123,13 @@ const ContactForm: FC = memo(() => {
       method="POST"
       onSubmit={handleSendMessage}
     >
+      <p className="text-xs leading-relaxed text-neutral-400">
+        Submits to <span className="text-neutral-300">/api/contact</span>.
+        Backend email is optional (
+        <span className="text-neutral-300">Resend</span> or{" "}
+        <span className="text-neutral-300">Formspree</span>). If unset, opens
+        your mail app.
+      </p>
       <input
         className={inputClasses}
         name="name"
@@ -77,19 +149,32 @@ const ContactForm: FC = memo(() => {
       />
       <textarea
         className={inputClasses}
-        maxLength={250}
+        maxLength={MAX_MESSAGE}
+        minLength={10}
         name="message"
         onChange={onChange}
         placeholder="Message"
         required
         rows={6}
       />
+      {errorMessage ? (
+        <p className="text-sm text-red-400" role="alert">
+          {errorMessage}
+        </p>
+      ) : null}
+      {status === "success" ? (
+        <p className="text-sm text-green-400" role="status">
+          Thanks — your note was delivered. I will get back when I can.
+        </p>
+      ) : null}
       <button
+        aria-busy={status === "submitting"}
         aria-label="Submit contact form"
-        className="w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-none hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-stone-800"
+        className="w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-none hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-stone-800 disabled:cursor-not-allowed disabled:opacity-60"
+        disabled={status === "submitting"}
         type="submit"
       >
-        Send Message
+        {status === "submitting" ? "Sending…" : "Send Message"}
       </button>
     </form>
   );

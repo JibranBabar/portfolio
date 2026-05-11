@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <rect width="1200" height="630" fill="#515455"/>
+  <rect x="56" y="56" width="1088" height="518" fill="none" stroke="#fca06a" stroke-width="4" rx="24"/>
+  <text x="100" y="220" fill="#ffffff" font-family="sans-serif" font-size="64" font-weight="700">
+    Muhammad Jibran Babar
+  </text>
+  <text x="100" y="296" fill="#e7e5e4" font-family="sans-serif" font-size="28">
+    Full-stack engineer | Next.js Node.js React Native Flutter | Android and iOS
+  </text>
+  <text x="100" y="350" fill="#d6d3d1" font-family="sans-serif" font-size="22">
+    REST GraphQL | Web and mobile delivery
+  </text>
+</svg>

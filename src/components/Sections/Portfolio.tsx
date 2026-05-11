@@ -19,6 +19,13 @@ import { shouldOpenExternally } from "../../utils/externalLink";
 import Section from "../Layout/Section";
 
 const Portfolio: FC = memo(() => {
+  const mobileProjects = portfolioItems.filter(
+    (item) => item.projectType === "mobile",
+  );
+  const websiteProjects = portfolioItems.filter(
+    (item) => item.projectType === "website",
+  );
+
   return (
     <Section className="bg-neutral-800" sectionId={SectionId.Portfolio}>
       <div className="flex flex-col gap-y-8">
@@ -29,18 +36,41 @@ const Portfolio: FC = memo(() => {
           Live products and client work; entries without a public link include a
           short summary—full case studies and demos are available on request.
         </p>
-        <div className=" w-full columns-2 md:columns-3 lg:columns-4">
-          {portfolioItems.map((item, index) => {
-            const { title, image } = item;
+        <div className="flex flex-col gap-y-8">
+          <PortfolioGroup items={mobileProjects} title="Mobile Apps" />
+          <PortfolioGroup items={websiteProjects} title="Websites" />
+        </div>
+      </div>
+    </Section>
+  );
+});
+
+Portfolio.displayName = "Portfolio";
+export default Portfolio;
+
+const PortfolioGroup: FC<{ title: string; items: PortfolioItem[] }> = memo(
+  ({ title, items }) => {
+    if (!items.length) {
+      return null;
+    }
+
+    return (
+      <div className="flex flex-col gap-y-4">
+        <h3 className="text-center text-lg font-semibold text-neutral-200 sm:text-xl">
+          {title}
+        </h3>
+        <div className="w-full columns-2 md:columns-3 lg:columns-4">
+          {items.map((item, index) => {
+            const { title: itemTitle, image } = item;
             return (
-              <div className="pb-6" key={`${title}-${index}`}>
+              <div className="pb-6" key={`${itemTitle}-${index}`}>
                 <div
                   className={classNames(
                     "relative h-max w-full overflow-hidden rounded-lg shadow-lg shadow-black/30 lg:shadow-xl",
                   )}
                 >
                   <Image
-                    alt={title}
+                    alt={itemTitle}
                     className="h-full w-full"
                     placeholder="blur"
                     src={image}
@@ -52,12 +82,11 @@ const Portfolio: FC = memo(() => {
           })}
         </div>
       </div>
-    </Section>
-  );
-});
+    );
+  },
+);
 
-Portfolio.displayName = "Portfolio";
-export default Portfolio;
+PortfolioGroup.displayName = "PortfolioGroup";
 
 const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
   ({ item: { url, title, description } }) => {

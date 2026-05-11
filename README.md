@@ -21,9 +21,10 @@ App runs at `http://localhost:3000`.
 - `yarn dev` - TypeScript project build then Next.js dev server
 - `yarn compile` - TypeScript build (`tsc --build`)
 - `yarn lint` - Prettier write + ESLint fix for `src`
-- `yarn build` - Compile then production build
+- `yarn build` - Compile, production build, then `next-sitemap`
 - `yarn start` - Run production build
-- `yarn sitemap` - Generate sitemap and robots.txt
+- `yarn sitemap` - Generate sitemap and robots.txt (also runs at end of `yarn build`)
+- `yarn og:image` - Regenerate `public/og.png` (1200×630) from `scripts/og-template.svg`
 - `yarn clean` - Remove TypeScript and Next build artifacts
 
 ## Environment Variables
@@ -35,6 +36,11 @@ Optional:
 - `NEXT_PUBLIC_SITE_URL` - absolute site URL used for canonical/Open Graph/**Twitter** preview image URLs (`og:image`) and sitemap generation. Set this in production so social cards resolve to **https**.
   - Local default: `http://localhost:3000`
   - Example production value: `https://your-domain.com`
+
+**Contact form (`/api/contact`)** — configure **one** backend (otherwise the UI falls back to `mailto:`):
+
+- **Formspree (quickest):** create a form at [formspree.io](https://formspree.io), then set `CONTACT_FORMSPREE_FORM_ID` to the ID from `https://formspree.io/f/<id>` (server-only; not `NEXT_PUBLIC`).
+- **Resend (email API):** set `RESEND_API_KEY`, `CONTACT_NOTIFY_EMAIL` (your inbox), and optionally `CONTACT_EMAIL_FROM` (must be a verified sender/domain in Resend; default is Resend’s onboarding sender for testing).
 
 ## Full Validation Flow
 
@@ -59,7 +65,7 @@ yarn start
 - **Headless UI** mobile menu updated to **v2** (`Dialog` + `DialogBackdrop` + `DialogPanel`).
 - **next/image**: `domains` migrated to **`images.remotePatterns`** in `next.config.js`.
 - **Removed**: unused runtime/build packages (unused ESLint plugins, Stylelint toolchain, obsolete types, `autoprefixer` resolution pin, duplicate `@next/eslint-plugin-next`).
-- **Added**: `next-sitemap` as a declared devDependency (used by `yarn sitemap`).
+- **Added**: `next-sitemap` as a declared devDependency; config file is **`next-sitemap.config.js`** (required by `next-sitemap` v4+).
 - **Dropped**: `stylelint.config.js` (no Stylelint in dependencies).
 - **Turbopack**: removed the old **webpack** `rule.include` workaround (Next 12 era); production build uses **Turbopack** by default on Next 16.
 - **TypeScript**: `moduleResolution: "bundler"` and `jsx: "react-jsx"` (applied by Next.js to match the framework; keep in sync with `next build` output).

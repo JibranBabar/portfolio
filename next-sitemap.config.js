@@ -1,7 +1,7 @@
 /* eslint-env node */
 module.exports = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-  exclude: ['/404*', '/500*'],
+  exclude: ['/404*', '/500*', '/api/*'],
   transform: async (config, path) => {
     return {
       loc: path,
@@ -19,7 +19,7 @@ module.exports = {
       },
       {
         userAgent: '*',
-        disallow: ['/404', '/500'],
+        disallow: ['/404', '/500', '/api'],
       },
     ],
   },

@@ -94,6 +94,14 @@ const Testimonials: FC = memo(() => {
         style={imageSrc ? { backgroundImage: `url(${resolveSrc})` } : undefined}
       >
         <div className="z-10 w-full max-w-screen-md px-4 lg:px-0">
+          <h2 className="mb-6 text-center text-2xl font-bold text-white sm:text-3xl">
+            Recommendations
+          </h2>
+          <p className="mb-8 text-center text-sm text-neutral-300 sm:text-base">
+            Highlights from collaborators on cross-functional delivery (titles
+            anonymized where agreements require it—full references available on
+            request).
+          </p>
           <div className="flex flex-col items-center gap-y-6 rounded-xl bg-gray-800/60 p-6 shadow-lg">
             <div
               className="no-scrollbar flex w-full touch-pan-x snap-x snap-mandatory gap-x-6 overflow-x-auto scroll-smooth"

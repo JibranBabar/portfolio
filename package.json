@@ -1,18 +1,19 @@
 {
-  "name": "react-resume-template",
+  "name": "portfolio",
   "version": "2.0.0",
   "private": true,
   "engines": {
     "node": ">=20.9.0"
   },
   "scripts": {
-    "build": "yarn compile && yarn next build",
+    "build": "yarn compile && yarn next build && yarn sitemap",
     "clean": "rm -rf build-tsc .next",
     "compile": "yarn run -T tsc --build --verbose",
     "dev": "yarn compile && yarn next dev",
     "lint": "yarn run -T prettier --write './src/**/*.{js,jsx,json,ts,tsx}' && eslint './src/**/*.{js,jsx,ts,tsx}' --fix --max-warnings=0",
     "start": "yarn next start",
-    "sitemap": "yarn next-sitemap"
+    "sitemap": "yarn next-sitemap",
+    "og:image": "node scripts/generate-og-image.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.9",
