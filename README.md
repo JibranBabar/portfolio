@@ -32,7 +32,7 @@ No required environment variables for local development.
 
 Optional:
 
-- `NEXT_PUBLIC_SITE_URL` - absolute site URL used for canonical/Open Graph tags and sitemap generation.
+- `NEXT_PUBLIC_SITE_URL` - absolute site URL used for canonical/Open Graph/**Twitter** preview image URLs (`og:image`) and sitemap generation. Set this in production so social cards resolve to **https**.
   - Local default: `http://localhost:3000`
   - Example production value: `https://your-domain.com`
 

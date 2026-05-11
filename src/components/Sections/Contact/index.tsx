@@ -16,6 +16,7 @@ import TwitterIcon from "../../Icon/TwitterIcon";
 import Section from "../../Layout/Section";
 import ContactForm from "./ContactForm";
 import { isApple, isMobile } from "../../../config";
+import { shouldOpenExternally } from "../../../utils/externalLink";
 
 const ContactValueMap: Record<ContactType, ContactValue> = {
   [ContactType.Email]: { Icon: EnvelopeIcon, srLabel: "Email" },
@@ -50,7 +51,7 @@ const Contact: FC = memo(() => {
           parallaxEnabled && "bg-fixed",
           { "bg-neutral-700": !imageSrc },
         )}
-        style={imageSrc ? { backgroundImage: `url(${resolveSrc}` } : undefined}
+        style={imageSrc ? { backgroundImage: `url(${resolveSrc})` } : undefined}
       >
         <div className="flex !w-4/5 justify-center flex-col gap-y-6">
           <div className="flex flex-col gap-6 md:flex-row md:items-center">
@@ -66,6 +67,9 @@ const Contact: FC = memo(() => {
               <dl className="flex flex-col space-y-4 text-base text-neutral-500 sm:space-y-2">
                 {items.map(({ type, text, href }) => {
                   const { Icon, srLabel } = ContactValueMap[type];
+                  const opensExternal = Boolean(
+                    href && shouldOpenExternally(href),
+                  );
                   return (
                     <div key={srLabel}>
                       <dt className="sr-only">{srLabel}</dt>
@@ -76,7 +80,10 @@ const Contact: FC = memo(() => {
                             { "hover:text-white": href },
                           )}
                           href={href}
-                          target="_blank"
+                          rel={
+                            opensExternal ? "noopener noreferrer" : undefined
+                          }
+                          target={opensExternal ? "_blank" : undefined}
                         >
                           <Icon
                             aria-hidden="true"
@@ -99,5 +106,5 @@ const Contact: FC = memo(() => {
   );
 });
 
-Contact.displayName = "About";
+Contact.displayName = "Contact";
 export default Contact;

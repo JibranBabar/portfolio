@@ -15,6 +15,7 @@ import { isMobile } from "../../config";
 import { portfolioItems, SectionId } from "../../data/data";
 import { PortfolioItem } from "../../data/dataDef";
 import useDetectOutsideClick from "../../hooks/useDetectOutsideClick";
+import { shouldOpenExternally } from "../../utils/externalLink";
 import Section from "../Layout/Section";
 
 const Portfolio: FC = memo(() => {
@@ -56,6 +57,7 @@ export default Portfolio;
 
 const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
   ({ item: { url, title, description } }) => {
+    const hasExternalProjectUrl = shouldOpenExternally(url);
     const [mobile, setMobile] = useState(false);
     const [showOverlay, setShowOverlay] = useState(false);
     const linkRef = useRef<HTMLAnchorElement>(null);
@@ -69,26 +71,36 @@ const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
     useDetectOutsideClick(linkRef, () => setShowOverlay(false));
 
     const handleItemClick = useCallback(
-      (event: MouseEvent<HTMLElement>) => {
+      (event: MouseEvent<HTMLAnchorElement>) => {
         if (mobile && !showOverlay) {
           event.preventDefault();
-          setShowOverlay(!showOverlay);
+          setShowOverlay((previous) => !previous);
+          return;
+        }
+        if (!hasExternalProjectUrl) {
+          event.preventDefault();
         }
       },
-      [mobile, showOverlay],
+      [mobile, showOverlay, hasExternalProjectUrl],
     );
 
     return (
       <a
+        aria-label={
+          hasExternalProjectUrl
+            ? `Open project: ${title}`
+            : `${title} (link coming soon)`
+        }
         className={classNames(
           "absolute inset-0 h-full w-full  bg-gray-900 transition-all duration-300",
           { "opacity-0 hover:opacity-80": !mobile },
           showOverlay ? "opacity-80" : "opacity-0",
         )}
-        href={url}
+        href={hasExternalProjectUrl ? url : "#"}
         onClick={handleItemClick}
         ref={linkRef}
-        target="_blank"
+        rel={hasExternalProjectUrl ? "noopener noreferrer" : undefined}
+        target={hasExternalProjectUrl ? "_blank" : undefined}
       >
         <div className="relative h-full w-full p-4">
           <div className="flex h-full w-full flex-col gap-y-2 overflow-y-auto overscroll-contain">
@@ -99,7 +111,9 @@ const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
               {description}
             </p>
           </div>
-          <ArrowTopRightOnSquareIcon className="absolute bottom-1 right-1 h-4 w-4 shrink-0 text-white sm:bottom-2 sm:right-2" />
+          {hasExternalProjectUrl ? (
+            <ArrowTopRightOnSquareIcon className="absolute bottom-1 right-1 h-4 w-4 shrink-0 text-white sm:bottom-2 sm:right-2" />
+          ) : null}
         </div>
       </a>
     );

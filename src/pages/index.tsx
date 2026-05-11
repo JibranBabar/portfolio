@@ -16,9 +16,8 @@ const Header = dynamic(() => import("../components/Sections/Header"), {
 });
 
 const Home: FC = memo(function Home() {
-  const { title, description } = homePageMeta;
   return (
-    <Page description={description} title={title}>
+    <Page {...homePageMeta}>
       <Header />
       <Hero />
       <About />

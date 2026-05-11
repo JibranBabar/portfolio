@@ -47,6 +47,8 @@ export const homePageMeta: HomepageMeta = {
   title: "Jibran Babar",
   description:
     "I'm Muhammad Jibran Babar, a passionate Backend Dev specializing in Node.js. With 1 year of hands-on experience in crafting robust and efficient server-side solutions",
+  ogImageUrl: "/icon-512.png",
+  twitterCardType: "summary_large_image",
 };
 
 /**
@@ -112,17 +114,17 @@ export const aboutData: About = {
   profileImageSrc: profilepic,
   description: `I have proven to work in a competitive and challenging work environment to contribute the best of my
   ability towards the growth and Development of an organization fully utilizing my interpersonal and
-  professional , programing skills to pursue a challenging and rewarding career.`,
+  professional programming skills to pursue a challenging and rewarding career.`,
   aboutItems: [
     { label: "Location", text: "Lahore, Pakistan", Icon: MapIcon },
     { label: "Age", text: "25", Icon: CalendarIcon },
-    { label: "Nationality", text: "Pakistani / ...", Icon: FlagIcon },
+    { label: "Nationality", text: "Pakistani", Icon: FlagIcon },
     {
       label: "Interests",
       text: "Motorcycles, Muay Thai, Banjos",
       Icon: SparklesIcon,
     },
-    { label: "Study", text: "University of south asia", Icon: AcademicCapIcon },
+    { label: "Study", text: "University of South Asia", Icon: AcademicCapIcon },
     {
       label: "Employment",
       text: "Instant Domains, inc.",
@@ -275,7 +277,7 @@ export const portfolioItems: PortfolioItem[] = [
 export const education: TimelineItem[] = [
   {
     date: "January 2023",
-    location: "University of south asia.",
+    location: "University of South Asia",
     title: "Bachelor of computer science",
     content: (
       <p>
@@ -374,7 +376,7 @@ export const contact: ContactSection = {
     {
       type: ContactType.Location,
       text: "Lahore, Pakistan",
-      href: "https://www.google.ca/maps/place/Johar Town, Lahore, Pakistan",
+      href: "https://www.google.com/maps/search/?api=1&query=Johar+Town%2C+Lahore%2C+Pakistan",
     },
     {
       type: ContactType.Instagram,
@@ -388,6 +390,15 @@ export const contact: ContactSection = {
     },
   ],
 };
+
+/** Inbox parsed from {@link contact} for client-side mailto forms. */
+export const CONTACT_INBOX_EMAIL = (
+  contact.items.find((item) => item.type === ContactType.Email)?.href ??
+  "mailto:jibranbabar67@gmail.com"
+)
+  .replace(/^mailto:/i, "")
+  .split("?")[0]
+  .trim();
 
 /**
  * Social items

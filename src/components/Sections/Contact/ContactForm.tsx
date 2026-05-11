@@ -1,5 +1,7 @@
 import { FC, memo, useCallback, useMemo, useState } from "react";
 
+import { CONTACT_INBOX_EMAIL } from "../../../data/data";
+
 interface FormData {
   name: string;
   email: string;
@@ -23,29 +25,25 @@ const ContactForm: FC = memo(() => {
       event: React.ChangeEvent<T>,
     ): void => {
       const { name, value } = event.target;
-
-      const fieldData: Partial<FormData> = { [name]: value };
-
-      setData({ ...data, ...fieldData });
+      setData((previous) => ({ ...previous, [name]: value }));
     },
-    [data],
+    [],
   );
 
   const handleSendMessage = useCallback(
     async (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      /**
-       * This is a good starting point to wire up your form submission logic
-       * */
-      console.log("Data to send: ", data);
-      const emailAddress = data.email;
-      const emailSubject = data.name;
-      const emailBody = data.message;
 
-      // Generate the mailto URL with subject and body
-      const mailtoUrl = `mailto:${emailAddress}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      const subject = `[Portfolio] Message from ${data.name}`;
+      const bodyLines = [
+        `From: ${data.name}`,
+        `Email: ${data.email}`,
+        "",
+        data.message,
+      ];
 
-      // Open the user's default email client
+      const mailtoUrl = `mailto:${CONTACT_INBOX_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
       window.location.href = mailtoUrl;
     },
     [data],

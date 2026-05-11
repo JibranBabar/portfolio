@@ -143,7 +143,6 @@ const NavItem: FC<{
     <Link
       className={classNames(current ? activeClass : inactiveClass)}
       href={`/#${section}`}
-      key={section}
       onClick={onClick}
     >
       {section}
