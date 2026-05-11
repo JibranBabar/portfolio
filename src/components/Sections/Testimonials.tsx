@@ -11,7 +11,7 @@ import {
   useState,
 } from "react";
 
-import { isApple, isMobile } from "../../config";
+import { getIsApple, getIsMobile } from "../../config";
 import { SectionId, testimonial } from "../../data/data";
 import type { Testimonial as TestimonialEntry } from "../../data/dataDef";
 import useInterval from "../../hooks/useInterval";
@@ -38,7 +38,7 @@ const Testimonials: FC = memo(() => {
 
   // Mobile iOS doesn't allow background-fixed elements
   useEffect(() => {
-    setParallaxEnabled(!(isMobile && isApple));
+    setParallaxEnabled(!(getIsMobile() && getIsApple()));
   }, []);
 
   useEffect(() => {
@@ -48,13 +48,17 @@ const Testimonials: FC = memo(() => {
   }, [width]);
 
   useEffect(() => {
-    if (scrollContainer.current) {
-      const newIndex = Math.round(
-        scrollContainer.current.scrollLeft / itemWidth.current,
-      );
-      setActiveIndex(newIndex);
+    const el = scrollContainer.current;
+    const slideWidth = itemWidth.current;
+    if (!el || slideWidth <= 0) {
+      return;
     }
-  }, [itemWidth, scrollValue]);
+    const newIndex = Math.round(el.scrollLeft / slideWidth);
+    if (!Number.isFinite(newIndex)) {
+      return;
+    }
+    setActiveIndex(newIndex);
+  }, [width, scrollValue]);
 
   const setTestimonial = useCallback(
     (index: number) => () => {

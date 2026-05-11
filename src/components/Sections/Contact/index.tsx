@@ -15,7 +15,7 @@ import LinkedInIcon from "../../Icon/LinkedInIcon";
 import TwitterIcon from "../../Icon/TwitterIcon";
 import Section from "../../Layout/Section";
 import ContactForm from "./ContactForm";
-import { isApple, isMobile } from "../../../config";
+import { getIsApple, getIsMobile } from "../../../config";
 import { shouldOpenExternally } from "../../../utils/externalLink";
 
 const ContactValueMap: Record<ContactType, ContactValue> = {
@@ -33,7 +33,7 @@ const Contact: FC = memo(() => {
   const [parallaxEnabled, setParallaxEnabled] = useState(false);
   // Mobile iOS doesn't allow background-fixed elements
   useEffect(() => {
-    setParallaxEnabled(!(isMobile && isApple));
+    setParallaxEnabled(!(getIsMobile() && getIsApple()));
   }, []);
   const { imageSrc } = testimonial;
 
