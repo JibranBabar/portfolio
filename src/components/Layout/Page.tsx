@@ -20,6 +20,7 @@ const Page: NextPage<PropsWithChildren<HomepageMeta>> = memo(({children, title, 
         <link href={absoluteUrl} key="canonical" rel="canonical" />
 
         <link href="/icon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/icon.svg" rel="apple-touch-icon" />
         <link href="/site.webmanifest" rel="manifest" />
 
         {/* Open Graph : https://ogp.me/ */}

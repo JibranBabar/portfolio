@@ -1,6 +1,6 @@
 {
-  "name": "react-resume-template",
-  "short_name": "react-resume-template",
+  "name": "portfolio",
+  "short_name": "portfolio",
   "icons": [
     {"src": "/icon.svg", "type": "image/svg+xml", "sizes": "any"}
   ],
