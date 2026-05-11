@@ -4,7 +4,7 @@ Personal portfolio site built with Next.js, React, TypeScript, and Tailwind CSS.
 
 ## Prerequisites
 
-- Node.js 18 LTS (recommended)
+- Node.js **20.9+** (required by Next.js 16.x)
 - Yarn classic (`yarn`)
 
 ## Quick Start
@@ -52,3 +52,12 @@ yarn start
 - This repository is standardized on Yarn (`yarn.lock`).
 - If you use npm by mistake, remove `package-lock.json` to avoid lockfile drift.
 - App icons are available in `public/` as `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, and `icon.svg`.
+
+## Upgrade notes
+
+- **Next.js 16**, **React 19**, ESLint flat config (`eslint.config.mjs` + `eslint-config-next`).
+- **Headless UI** mobile menu updated to **v2** (`Dialog` + `DialogBackdrop` + `DialogPanel`).
+- **next/image**: `domains` migrated to **`images.remotePatterns`** in `next.config.js`.
+- **Removed**: unused runtime/build packages (unused ESLint plugins, Stylelint toolchain, obsolete types, `autoprefixer` resolution pin, duplicate `@next/eslint-plugin-next`).
+- **Added**: `next-sitemap` as a declared devDependency (used by `yarn sitemap`).
+- **Dropped**: `stylelint.config.js` (no Stylelint in dependencies).

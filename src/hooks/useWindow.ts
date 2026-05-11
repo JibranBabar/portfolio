@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from "react";
 
 interface WindowSize {
   width: number;
@@ -11,19 +11,20 @@ const useWindow = (): WindowSize => {
     height: 0,
   });
 
-  const handleSize = () => {
-    setWindowSize({
-      width: window.innerWidth,
-      height: window.innerHeight,
-    });
-  };
-
-  // Set size at the first client-side load
   useEffect(() => {
-    window.addEventListener('resize', handleSize);
-    handleSize();
-    return () => window.removeEventListener('resize', handleSize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const handleSize = () => {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    };
+    window.addEventListener("resize", handleSize);
+    const scheduleInitial = window.requestAnimationFrame(() => handleSize());
+
+    return () => {
+      window.cancelAnimationFrame(scheduleInitial);
+      window.removeEventListener("resize", handleSize);
+    };
   }, []);
 
   return windowSize;
