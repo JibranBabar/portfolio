@@ -51,4 +51,4 @@ yarn start
 
 - This repository is standardized on Yarn (`yarn.lock`).
 - If you use npm by mistake, remove `package-lock.json` to avoid lockfile drift.
-- The project currently uses a shared SVG app icon (`public/icon.svg`) for both favicon and apple touch icon links.
+- App icons are available in `public/` as `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, and `icon.svg`.
