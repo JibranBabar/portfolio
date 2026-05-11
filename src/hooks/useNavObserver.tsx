@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { headerID } from "../components/Sections/Header";
+import { HEADER_NAV_ELEMENT_ID } from "../config";
 import { SectionId } from "../data/data";
 
 export const useNavObserver = (
@@ -8,10 +8,14 @@ export const useNavObserver = (
   handler: (section: SectionId | null) => void,
 ) => {
   useEffect(() => {
+    if (!selectors) {
+      return;
+    }
+
     // Get all sections
     const headings = document.querySelectorAll(selectors);
     const headingsArray = Array.from(headings);
-    const headerWrapper = document.getElementById(headerID);
+    const headerWrapper = document.getElementById(HEADER_NAV_ELEMENT_ID);
 
     // Create the IntersectionObserver API
     const observer = new IntersectionObserver(
@@ -61,6 +65,5 @@ export const useNavObserver = (
     return () => {
       observer.disconnect();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Dependency here is the post content.
+  }, [selectors, handler]);
 };

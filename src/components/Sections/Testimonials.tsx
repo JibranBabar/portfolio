@@ -87,22 +87,29 @@ const Testimonials: FC = memo(() => {
     <Section noPadding sectionId={SectionId.Testimonials}>
       <div
         className={classNames(
-          "flex w-full items-center justify-center bg-cover bg-center px-4 py-16 md:py-24 lg:px-8",
+          "relative flex w-full items-center justify-center bg-cover bg-center px-4 py-16 md:py-24 lg:px-8",
           parallaxEnabled && "bg-fixed",
           { "bg-neutral-700": !imageSrc },
         )}
         style={imageSrc ? { backgroundImage: `url(${resolveSrc})` } : undefined}
       >
-        <div className="z-10 w-full max-w-screen-md px-4 lg:px-0">
-          <h2 className="mb-6 text-center text-2xl font-bold text-white sm:text-3xl">
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-b from-neutral-950/80 via-neutral-950/65 to-neutral-950/85"
+        />
+        <div className="relative z-10 w-full max-w-screen-md px-4 lg:px-0">
+          <p className="mb-3 text-center font-display text-xs font-semibold uppercase tracking-[0.3em] text-orange-200/90">
+            Social proof
+          </p>
+          <h2 className="font-display mb-6 text-center text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Recommendations
           </h2>
-          <p className="mb-8 text-center text-sm text-neutral-300 sm:text-base">
+          <p className="mb-8 text-center text-sm leading-relaxed text-neutral-300 sm:text-base">
             Highlights from collaborators on cross-functional delivery (titles
             anonymized where agreements require it—full references available on
             request).
           </p>
-          <div className="flex flex-col items-center gap-y-6 rounded-xl bg-gray-800/60 p-6 shadow-lg">
+          <div className="flex flex-col items-center gap-y-6 rounded-2xl border border-white/10 bg-neutral-950/50 p-6 shadow-card ring-1 ring-white/10 backdrop-blur-xl sm:p-8">
             <div
               className="no-scrollbar flex w-full touch-pan-x snap-x snap-mandatory gap-x-6 overflow-x-auto scroll-smooth"
               onScroll={handleScroll}
@@ -125,10 +132,10 @@ const Testimonials: FC = memo(() => {
                 return (
                   <button
                     className={classNames(
-                      "h-3 w-3 rounded-full bg-gray-300 transition-all duration-500 sm:h-4 sm:w-4",
+                      "h-3 w-3 rounded-full transition-all duration-500 sm:h-4 sm:w-4",
                       isActive
-                        ? "scale-100 opacity-100"
-                        : "scale-75 opacity-60",
+                        ? "scale-100 bg-orange-400 opacity-100 shadow-sm shadow-orange-500/50"
+                        : "scale-75 bg-white/40 opacity-60 hover:bg-white/60",
                     )}
                     disabled={isActive}
                     key={`select-button-${index}`}

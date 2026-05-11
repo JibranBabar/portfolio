@@ -27,12 +27,20 @@ const Portfolio: FC = memo(() => {
   );
 
   return (
-    <Section className="bg-neutral-800" sectionId={SectionId.Portfolio}>
-      <div className="flex flex-col gap-y-8">
-        <h2 className="self-center text-center text-xl font-bold text-white sm:text-2xl">
-          Selected work
-        </h2>
-        <p className="mx-auto max-w-2xl text-center text-sm text-neutral-400">
+    <Section
+      className="relative border-t border-white/5 bg-gradient-to-b from-neutral-900 to-neutral-800"
+      sectionId={SectionId.Portfolio}
+    >
+      <div className="flex flex-col gap-y-10">
+        <div className="flex flex-col items-center gap-y-3 text-center">
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.3em] text-orange-300/90">
+            Portfolio
+          </p>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Selected work
+          </h2>
+        </div>
+        <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-neutral-400 sm:text-base">
           Live products and client work; entries without a public link include a
           short summary—full case studies and demos are available on request.
         </p>
@@ -56,7 +64,7 @@ const PortfolioGroup: FC<{ title: string; items: PortfolioItem[] }> = memo(
 
     return (
       <div className="flex flex-col gap-y-4">
-        <h3 className="text-center text-lg font-semibold text-neutral-200 sm:text-xl">
+        <h3 className="text-center font-display text-lg font-semibold tracking-tight text-neutral-100 sm:text-xl">
           {title}
         </h3>
         <div className="w-full columns-2 md:columns-3 lg:columns-4">
@@ -66,12 +74,12 @@ const PortfolioGroup: FC<{ title: string; items: PortfolioItem[] }> = memo(
               <div className="pb-6" key={`${itemTitle}-${index}`}>
                 <div
                   className={classNames(
-                    "relative h-max w-full overflow-hidden rounded-lg shadow-lg shadow-black/30 lg:shadow-xl",
+                    "group relative h-max w-full overflow-hidden rounded-xl border border-white/10 shadow-card ring-1 ring-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-orange-400/30 hover:shadow-glow",
                   )}
                 >
                   <Image
                     alt={itemTitle}
-                    className="h-full w-full"
+                    className="h-full w-full transition duration-500 ease-out group-hover:scale-[1.03]"
                     placeholder="blur"
                     src={image}
                   />

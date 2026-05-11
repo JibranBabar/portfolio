@@ -47,16 +47,27 @@ const Contact: FC = memo(() => {
     <Section noPadding sectionId={SectionId.Contact}>
       <div
         className={classNames(
-          "flex w-full items-center justify-center bg-cover bg-center px-4 py-16 md:py-24 lg:px-8",
+          "relative flex w-full items-center justify-center bg-cover bg-center px-4 py-16 md:py-24 lg:px-8",
           parallaxEnabled && "bg-fixed",
           { "bg-neutral-700": !imageSrc },
         )}
         style={imageSrc ? { backgroundImage: `url(${resolveSrc})` } : undefined}
       >
-        <div className="flex !w-4/5 justify-center flex-col gap-y-6">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center">
-            <EnvelopeIcon className="hidden h-16 w-16 text-white md:block" />
-            <h2 className="text-2xl font-bold text-white">{headerText}</h2>
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-br from-neutral-950/82 via-neutral-950/70 to-orange-950/45"
+        />
+        <div className="relative z-10 mx-auto flex w-full max-w-screen-xl flex-col gap-y-8 px-0 sm:!w-[90%] lg:!w-4/5">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:gap-8">
+            <EnvelopeIcon className="hidden h-14 w-14 shrink-0 text-orange-200/90 md:block lg:h-16 lg:w-16" />
+            <div className="flex flex-col gap-2">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.3em] text-orange-200/90">
+                Contact
+              </p>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                {headerText}
+              </h2>
+            </div>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="order-2 col-span-1 md:order-1 ">

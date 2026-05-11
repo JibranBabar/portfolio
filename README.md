@@ -29,6 +29,8 @@ App runs at `http://localhost:3000`.
 
 ## Environment Variables
 
+Copy [.env.example](./.env.example) to `.env.local` and adjust values locally (do not commit secrets).
+
 No required environment variables for local development.
 
 Optional:
@@ -55,6 +57,7 @@ yarn start
 
 ## Notes
 
+- Dependency updates: [Dependabot](https://docs.github.com/en/code-security/dependabot) is configured weekly in `.github/dependabot.yml` (enable Dependabot in repo settings if needed).
 - This repository is standardized on Yarn (`yarn.lock`).
 - If you use npm by mistake, remove `package-lock.json` to avoid lockfile drift.
 - App icons are available in `public/` as `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, and `icon.svg`.

@@ -1,3 +1,6 @@
+/** DOM id for the sticky desktop `<header>`; shared by nav observer. */
+export const HEADER_NAV_ELEMENT_ID = "headerNav";
+
 export const isBrowser = typeof window !== "undefined";
 export const isMobile = isBrowser
   ? window.matchMedia("(pointer: coarse)").matches

@@ -4,10 +4,28 @@ module.exports = {
   // darkMode: 'media', // or 'media' or 'class'
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-plus-jakarta)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-syne)', 'var(--font-plus-jakarta)', 'system-ui', 'sans-serif'],
+      },
       colors: {
         yellow: '#efc603',
       },
+      boxShadow: {
+        glow: '0 0 60px -15px rgba(251, 146, 60, 0.35)',
+        card: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
+      },
       keyframes: {
+        'fade-up': {
+          from: {
+            opacity: '0',
+            transform: 'translateY(14px)',
+          },
+          to: {
+            opacity: '1',
+            transform: 'translateY(0)',
+          },
+        },
         typing: {
           '0%, 100%': {width: '0%'},
           '30%, 70%': {width: '100%'},
@@ -27,6 +45,9 @@ module.exports = {
             strokeDashoffset: '-360%',
           },
         },
+      },
+      animation: {
+        'fade-up': 'fade-up 0.65s ease-out both',
       },
       screens: {
         touch: {raw: 'only screen and (pointer: coarse)'},

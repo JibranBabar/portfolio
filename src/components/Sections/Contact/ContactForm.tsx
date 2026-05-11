@@ -115,11 +115,11 @@ const ContactForm: FC = memo(() => {
   );
 
   const inputClasses =
-    "bg-neutral-700 border-0 focus:border-0 focus:outline-none focus:ring-1 focus:ring-orange-600 rounded-md placeholder:text-neutral-400 placeholder:text-sm text-neutral-200 text-sm";
+    "rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-neutral-100 shadow-inner shadow-black/10 placeholder:text-neutral-500 focus:border-orange-400/50 focus:outline-none focus:ring-2 focus:ring-orange-500/40";
 
   return (
     <form
-      className="grid min-h-[320px] grid-cols-1 gap-y-4"
+      className="grid min-h-[320px] grid-cols-1 gap-y-4 rounded-2xl border border-white/10 bg-neutral-950/45 p-6 shadow-card ring-1 ring-white/10 backdrop-blur-xl sm:p-7"
       method="POST"
       onSubmit={handleSendMessage}
     >
@@ -170,7 +170,7 @@ const ContactForm: FC = memo(() => {
       <button
         aria-busy={status === "submitting"}
         aria-label="Submit contact form"
-        className="w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-none hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-stone-800 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-max rounded-full border border-orange-400/90 bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 outline-none transition hover:bg-orange-400 focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 disabled:cursor-not-allowed disabled:opacity-60"
         disabled={status === "submitting"}
         type="submit"
       >
