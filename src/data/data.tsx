@@ -44,9 +44,9 @@ import {
  * Page meta data
  */
 export const homePageMeta: HomepageMeta = {
-  title: "Jibran Babar",
+  title: "Jibran Babar · Software Engineer",
   description:
-    "I'm Muhammad Jibran Babar, a passionate Backend Dev specializing in Node.js. With 1 year of hands-on experience in crafting robust and efficient server-side solutions",
+    "Full-stack software engineer focused on Node.js backends, Next.js web apps, and mobile (React Native & Flutter) for Android and iOS.",
   ogImageUrl: "/icon-512.png",
   twitterCardType: "summary_large_image",
 };
@@ -72,23 +72,27 @@ export type SectionId = (typeof SectionId)[keyof typeof SectionId];
  */
 export const heroData: Hero = {
   imageSrc: heroImage,
-  name: `I'm Muhammad Jibran Babar.`,
+  name: "Muhammad Jibran Babar",
   description: (
     <>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I&apos;m Muhammad Jibran Babar, a passionate{" "}
-        <strong className="text-stone-100">Backend Dev</strong> specializing in{" "}
-        <strong className="text-stone-100">Node.js</strong>. With 1 year of
-        hands-on experience in crafting robust and efficient server-side
-        solutions, I&apos;m dedicated to bringing your web applications to life
-        with the power of Node.js.
+        Full-stack engineer building{" "}
+        <strong className="text-stone-100">
+          backends, APIs, and web experiences
+        </strong>{" "}
+        with <strong className="text-stone-100">Node.js</strong>,{" "}
+        <strong className="text-stone-100">Next.js</strong>, and modern
+        JavaScript tooling—plus{" "}
+        <strong className="text-stone-100">mobile apps</strong> using{" "}
+        <strong className="text-stone-100">React Native</strong> &{" "}
+        <strong className="text-stone-100">Flutter</strong> targeting{" "}
+        <strong className="text-stone-100">Android</strong> &{" "}
+        <strong className="text-stone-100">iOS</strong>.
       </p>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        My journey in the world of web development has been marked by a
-        commitment to excellence, a thirst for knowledge, and a drive to deliver
-        high-quality code that meets and exceeds expectations. Explore my
-        portfolio to discover the projects I&apos;ve worked on and the skills I
-        bring to the table.
+        I ship maintainable solutions, collaborate well across teams, and care
+        about performance, clarity, and user experience—from API design to App
+        Store–ready builds.
       </p>
     </>
   ),
@@ -112,22 +116,20 @@ export const heroData: Hero = {
  */
 export const aboutData: About = {
   profileImageSrc: profilepic,
-  description: `I have proven to work in a competitive and challenging work environment to contribute the best of my
-  ability towards the growth and Development of an organization fully utilizing my interpersonal and
-  professional programming skills to pursue a challenging and rewarding career.`,
+  description: `Software engineer focused on pragmatic delivery across web and mobile. I collaborate in fast-paced environments, communicate clearly with stakeholders, and leverage strong fundamentals in APIs, frontend architecture, React Native / Flutter builds, and cloud-ready backends.`,
   aboutItems: [
     { label: "Location", text: "Lahore, Pakistan", Icon: MapIcon },
     { label: "Age", text: "25", Icon: CalendarIcon },
     { label: "Nationality", text: "Pakistani", Icon: FlagIcon },
     {
       label: "Interests",
-      text: "Motorcycles, Muay Thai, Banjos",
+      text: "Motorcycles, Muay Thai, music",
       Icon: SparklesIcon,
     },
     { label: "Study", text: "University of South Asia", Icon: AcademicCapIcon },
     {
       label: "Employment",
-      text: "Instant Domains, inc.",
+      text: "Zweidevs Pvt Ltd",
       Icon: BuildingOffice2Icon,
     },
   ],
@@ -138,91 +140,44 @@ export const aboutData: About = {
  */
 export const skills: SkillGroup[] = [
   {
-    name: "Spoken languages",
+    name: "Mobile development (Android & iOS)",
     skills: [
-      {
-        name: "English",
-        level: 6,
-      },
-      {
-        name: "Urdu",
-        level: 10,
-      },
+      { name: "React Native", level: 8 },
+      { name: "Flutter", level: 7 },
+      { name: "Android (native tooling & stores)", level: 7 },
+      { name: "iOS (native tooling & stores)", level: 7 },
+      { name: "REST / GraphQL for mobile clients", level: 8 },
     ],
   },
   {
-    name: "Frontend development",
+    name: "Web & frontend",
     skills: [
-      {
-        name: "React",
-        level: 5,
-      },
-      {
-        name: "Typescript",
-        level: 5,
-      },
-      {
-        name: "GraphQL",
-        level: 5,
-      },
-      {
-        name: "Html",
-        level: 8,
-      },
-      {
-        name: "CSS",
-        level: 5,
-      },
-      {
-        name: "Javascript",
-        level: 8,
-      },
+      { name: "Next.js", level: 8 },
+      { name: "React", level: 8 },
+      { name: "TypeScript", level: 8 },
+      { name: "JavaScript", level: 8 },
+      { name: "HTML & CSS / Tailwind", level: 8 },
+      { name: "GraphQL", level: 6 },
     ],
   },
   {
     name: "Backend development",
     skills: [
-      {
-        name: "Node.js",
-        level: 8,
-      },
-      {
-        name: "Laravel",
-        level: 6,
-      },
-      {
-        name: "Python",
-        level: 4,
-      },
+      { name: "Node.js", level: 8 },
+      { name: "Laravel", level: 6 },
+      { name: "Python", level: 5 },
+      { name: "REST APIs & integrations", level: 8 },
     ],
   },
   {
-    name: "Other Skills",
+    name: "Databases, cloud & tooling",
     skills: [
-      {
-        name: "MongoDb",
-        level: 8,
-      },
-      {
-        name: "MySql",
-        level: 8,
-      },
-      {
-        name: "NoSQL",
-        level: 8,
-      },
-      {
-        name: "Firebase",
-        level: 5,
-      },
-      {
-        name: "AWS",
-        level: 6,
-      },
-      {
-        name: "Github",
-        level: 8,
-      },
+      { name: "MongoDB", level: 8 },
+      { name: "MySQL", level: 8 },
+      { name: "NoSQL concepts", level: 7 },
+      { name: "Firebase", level: 6 },
+      { name: "AWS", level: 6 },
+      { name: "Git / GitHub", level: 8 },
     ],
   },
 ];
@@ -240,32 +195,36 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     title: "Never Left",
-    description: "...",
+    description:
+      "Mobile-forward product work—details and case study shared on request.",
     url: "#",
     image: porfolioImage1,
   },
   {
     title: "Calling All Kids",
     description:
-      "The goal of our program is to provide children with opportunities that lead to positive self-esteem. During the process, children will learn to be effective communicators and will develop problem solving making and decision making skills.",
+      "Children's program emphasizing confidence, communication, and decision-making—inclusive web presence for caregivers and registrations.",
     url: "https://callingallkidstoo.com/",
     image: porfolioImage3,
   },
   {
     title: "Plodding Isles",
-    description: "....",
+    description:
+      "Cross-platform UX—technical write-up and link available upon request.",
     url: "#",
     image: porfolioImage2,
   },
   {
-    title: "Reality Walk Of USA",
-    description: "...",
+    title: "Reality Walk of USA",
+    description:
+      "Web/mobile-adjacent project—portfolio entry pending final public URL.",
     url: "#",
     image: porfolioImage5,
   },
   {
-    title: "Voice Insistance",
-    description: "...",
+    title: "Voice Assistance",
+    description:
+      "Voice-assisted experience—architecture and screenshots available on request.",
     url: "#",
     image: porfolioImage6,
   },
@@ -278,7 +237,7 @@ export const education: TimelineItem[] = [
   {
     date: "January 2023",
     location: "University of South Asia",
-    title: "Bachelor of computer science",
+    title: "Bachelor of Computer Science",
     content: (
       <p>
         At the University of South Asia, I pursued a Bachelor of Computer
@@ -290,7 +249,7 @@ export const education: TimelineItem[] = [
   },
   {
     date: "September 2018",
-    location: "Govt M.A.O college lahore.",
+    location: "Govt M.A.O College, Lahore",
     title: "ICS",
     content: (
       <p>
@@ -306,27 +265,27 @@ export const education: TimelineItem[] = [
 export const experience: TimelineItem[] = [
   {
     date: "June 2023 - Present",
-    location: "Zweidevs pvt limited",
+    location: "Zweidevs Pvt Ltd",
     title: "Software Engineer",
     content: (
       <p>
-        At Zweidevs Pvt Limited, I am currently employed as a Software Engineer
-        since June 2023. In this role, I actively contribute to the development
-        of innovative solutions, utilizing my skills and expertise to drive
-        technological advancements.
+        Full-stack contributor since June 2023: REST/GraphQL services, Next.js
+        and React dashboards, integrations, and collaborative delivery alongside
+        design and QA. Experience shipping features that span web clients and
+        mobile app surfaces consuming the same backends.
       </p>
     ),
   },
   {
     date: "June 2022 - July 2023",
-    location: "Jinnbyte pvt limited",
-    title: "Junior backend developer",
+    location: "Jinnbyte Pvt Ltd",
+    title: "Junior Backend Developer",
     content: (
       <p>
-        As a Junior Backend Developer at Jinnbyte Pvt Limited from June 2022 to
-        July 2023, I gained valuable experience in developing and maintaining
-        backend systems. This role allowed me to grow and enhance my skills in
-        the field of software development.
+        Maintained Laravel and Node-backed services: bug fixes, feature work,
+        database migrations, and API consumption by web/mobile clients—building
+        a strong foundation before moving into broader full-stack
+        responsibilities.
       </p>
     ),
   },
@@ -364,9 +323,9 @@ export const testimonial: TestimonialSection = {
  */
 
 export const contact: ContactSection = {
-  headerText: "Get in touch.",
+  headerText: "Let’s talk",
   description:
-    "Here is a good spot for a message to your readers to let them know how best to reach out to you.",
+    "Open to selective freelance, contract, or full-time opportunities in web & mobile engineering. Prefer email with a brief project overview and timeline—I typically reply within two business days.",
   items: [
     {
       type: ContactType.Email,

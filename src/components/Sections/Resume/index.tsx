@@ -21,10 +21,13 @@ const Resume: FC = memo(() => {
           ))}
         </ResumeSection>
         <ResumeSection title="Skills">
-          <p className="pb-8">
-            Here you can show a snapshot of your skills to show off to employers
+          <p className="pb-8 text-neutral-700">
+            Snapshot of tooling I use regularly—weighted toward recent
+            production work (web APIs, Next.js, React Native, Flutter, and
+            ship-to-store mobile flows). Levels are illustrative; happy to
+            refine in conversation.
           </p>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {skills.map((skillgroup, index) => (
               <SkillGroup
                 key={`${skillgroup.name}-${index}`}

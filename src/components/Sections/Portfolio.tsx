@@ -22,9 +22,13 @@ const Portfolio: FC = memo(() => {
   return (
     <Section className="bg-neutral-800" sectionId={SectionId.Portfolio}>
       <div className="flex flex-col gap-y-8">
-        <h2 className="self-center text-xl font-bold text-white">
-          Check out some of my work
+        <h2 className="self-center text-center text-xl font-bold text-white sm:text-2xl">
+          Selected work
         </h2>
+        <p className="mx-auto max-w-2xl text-center text-sm text-neutral-400">
+          Live products and client work; entries without a public link include a
+          short summary—full case studies and demos are available on request.
+        </p>
         <div className=" w-full columns-2 md:columns-3 lg:columns-4">
           {portfolioItems.map((item, index) => {
             const { title, image } = item;
