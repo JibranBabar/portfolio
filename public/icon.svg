@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Portfolio icon">
+  <rect width="512" height="512" rx="96" fill="#515455"/>
+  <path d="M144 168h224c17.673 0 32 14.327 32 32v112c0 17.673-14.327 32-32 32H144c-17.673 0-32-14.327-32-32V200c0-17.673 14.327-32 32-32z" fill="#fff"/>
+  <path d="M208 168v-16c0-26.51 21.49-48 48-48s48 21.49 48 48v16h-24v-16c0-13.255-10.745-24-24-24s-24 10.745-24 24v16h-24z" fill="#515455"/>
+  <path d="M112 228h288" stroke="#515455" stroke-width="20" stroke-linecap="round"/>
+</svg>
