@@ -61,3 +61,5 @@ yarn start
 - **Removed**: unused runtime/build packages (unused ESLint plugins, Stylelint toolchain, obsolete types, `autoprefixer` resolution pin, duplicate `@next/eslint-plugin-next`).
 - **Added**: `next-sitemap` as a declared devDependency (used by `yarn sitemap`).
 - **Dropped**: `stylelint.config.js` (no Stylelint in dependencies).
+- **Turbopack**: removed the old **webpack** `rule.include` workaround (Next 12 era); production build uses **Turbopack** by default on Next 16.
+- **TypeScript**: `moduleResolution: "bundler"` and `jsx: "react-jsx"` (applied by Next.js to match the framework; keep in sync with `next build` output).
