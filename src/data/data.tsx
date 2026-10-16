@@ -14,18 +14,17 @@ import LinkedInIcon from "../components/Icon/LinkedInIcon";
 import StackOverflowIcon from "../components/Icon/StackOverflowIcon";
 import TwitterIcon from "../components/Icon/TwitterIcon";
 import heroImage from "../images/header-background.png";
+import liveAggadooFallback from "../images/portfolio/portfolio-4.jpg";
+import liveBlockcircle from "../images/portfolio/live/blockcircle.jpg";
+import liveCallingAllKids from "../images/portfolio/live/calling-all-kids.jpg";
+import liveCc360 from "../images/portfolio/live/cc360.jpg";
 import portfolioImage1 from "../images/portfolio/portfolio-1.jpg";
 import portfolioImage2 from "../images/portfolio/portfolio-2.jpg";
-import portfolioImage3 from "../images/portfolio/portfolio-3.jpg";
-import portfolioImage4 from "../images/portfolio/portfolio-4.jpg";
 import portfolioImage5 from "../images/portfolio/portfolio-5.jpg";
 import portfolioImage6 from "../images/portfolio/portfolio-6.jpg";
-import portfolioImage7 from "../images/portfolio/portfolio-7.jpg";
-import portfolioImage8 from "../images/portfolio/portfolio-8.jpg";
 import portfolioImage9 from "../images/portfolio/portfolio-9.jpg";
 import portfolioImage10 from "../images/portfolio/portfolio-10.jpg";
 import profilepic from "../images/profilepic.jpg";
-import testimonialImage from "../images/testimonial.webp";
 import {
   About,
   ContactSection,
@@ -35,7 +34,6 @@ import {
   PortfolioItem,
   SkillGroup,
   Social,
-  TestimonialSection,
   TimelineItem,
 } from "./dataDef";
 
@@ -62,7 +60,6 @@ export const SectionId = {
   Portfolio: "portfolio",
   Resume: "resume",
   Skills: "skills",
-  Testimonials: "testimonials",
 } as const;
 
 export type SectionId = (typeof SectionId)[keyof typeof SectionId];
@@ -74,33 +71,25 @@ export const heroData: Hero = {
   imageSrc: heroImage,
   name: "Muhammad Jibran Babar",
   description: (
-    <>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        Senior Software Engineer &amp; Full-Stack Developer with{" "}
-        <strong className="text-stone-100">4+ years</strong> building web and
-        mobile products, REST APIs, SaaS platforms, and cloud solutions—currently
-        at <strong className="text-stone-100">Sharks Stack</strong>.
-      </p>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I work across{" "}
-        <strong className="text-stone-100">Node.js / NestJS</strong>,{" "}
-        <strong className="text-stone-100">React / Next.js</strong>, and mobile
-        with <strong className="text-stone-100">React Native</strong>—plus
-        payments, auth, and third-party integrations from API to production.
-      </p>
-    </>
+    <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
+      Senior Software Engineer with{" "}
+      <strong className="text-stone-100">4+ years</strong> shipping web, mobile,
+      and API products—currently at{" "}
+      <strong className="text-stone-100">Sharks Stack</strong>. Stack: Node.js,
+      NestJS, React, Next.js, and React Native.
+    </p>
   ),
   actions: [
     {
-      href: "/assets/resume.pdf",
-      text: "Resume",
+      href: `/#${SectionId.Contact}`,
+      text: "Contact",
       primary: true,
-      Icon: ArrowDownTrayIcon,
     },
     {
-      href: `#${SectionId.Contact}`,
-      text: "Contact",
+      href: "/assets/resume.pdf",
+      text: "Resume",
       primary: false,
+      Icon: ArrowDownTrayIcon,
     },
   ],
 };
@@ -214,7 +203,7 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       "Crypto analytics platform for market analysis and trading insights—backend services and cloud deployment on AWS.",
     url: "https://blockcircle.com/",
-    image: portfolioImage7,
+    image: liveBlockcircle,
     projectType: "website",
     tech: ["Node.js", "Express.js", "AWS"],
   },
@@ -223,27 +212,27 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       "Enterprise intranet for communication, user management, and organizational workflows.",
     url: "https://cc360.io/",
-    image: portfolioImage8,
+    image: liveCc360,
     projectType: "website",
     tech: ["Full-stack", "Web"],
-  },
-  {
-    title: "Aggadoo",
-    description:
-      "Trip planning companion: itineraries, destinations, and local discovery—focused on usability and scalable content delivery.",
-    url: "https://aggadoo.com",
-    image: portfolioImage4,
-    projectType: "website",
-    tech: ["Next.js", "Web"],
   },
   {
     title: "Calling All Kids",
     description:
       "Programs for children emphasizing confidence and communication—with a registration-friendly caregiver-facing web presence.",
     url: "https://callingallkidstoo.com/",
-    image: portfolioImage3,
+    image: liveCallingAllKids,
     projectType: "website",
     tech: ["Web"],
+  },
+  {
+    title: "Aggadoo",
+    description:
+      "Trip planning companion: itineraries, destinations, and local discovery—focused on usability and scalable content delivery.",
+    url: "https://aggadoo.com",
+    image: liveAggadooFallback,
+    projectType: "website",
+    tech: ["Next.js", "Web"],
   },
   {
     title: "Transport 24/7",
@@ -392,27 +381,6 @@ export const experience: TimelineItem[] = [
     ),
   },
 ];
-
-/**
- * Testimonial section
- */
-export const testimonial: TestimonialSection = {
-  imageSrc: testimonialImage,
-  testimonials: [
-    {
-      name: "Engineering lead · client engagement",
-      text: "Strong ownership on ambiguous requirements across web and mobile integrations. Reliable on delivery dates, surfaces risks early, and leaves codebases easier to evolve.",
-    },
-    {
-      name: "Product manager · B2C launch",
-      text: "Clear demos, pragmatic trade-offs, and consistent alignment between engineering execution and roadmap outcomes—especially around APIs and store-bound mobile releases.",
-    },
-    {
-      name: "Founder · early-stage SaaS",
-      text: "Stabilized APIs, polished web onboarding, and shipped mobile tweaks under tight timelines. Documentation and handoff made it easy for contractors who joined afterward.",
-    },
-  ],
-};
 
 /**
  * Contact section

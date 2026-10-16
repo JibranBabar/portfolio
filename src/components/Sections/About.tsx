@@ -17,22 +17,22 @@ const About: FC = memo(() => {
         className="pointer-events-none absolute right-0 top-0 h-64 w-64 translate-x-1/4 -translate-y-1/4 rounded-full bg-orange-500/10 blur-[80px]"
       />
       <div
-        className={classNames("relative grid grid-cols-1 gap-y-10", {
-          "md:grid-cols-4": !!profileImageSrc,
-          "gap-x-10": !!profileImageSrc,
-        })}
+        className={classNames(
+          "relative grid grid-cols-1 gap-y-10 animate-fade-up",
+          {
+            "md:grid-cols-4": !!profileImageSrc,
+            "gap-x-10": !!profileImageSrc,
+          },
+        )}
       >
         {!!profileImageSrc && (
           <div className="col-span-1 flex justify-center md:justify-start">
-            <div className="relative h-36 w-36 md:h-52 md:w-52">
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-orange-400/60 to-sky-500/40 opacity-80 blur-sm" />
-              <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/10 shadow-card ring-1 ring-white/10">
-                <Image
-                  alt="Muhammad Jibran Babar"
-                  className="h-full w-full object-cover"
-                  src={profileImageSrc}
-                />
-              </div>
+            <div className="relative h-36 w-36 overflow-hidden rounded-2xl ring-1 ring-white/15 md:h-52 md:w-52">
+              <Image
+                alt="Muhammad Jibran Babar"
+                className="h-full w-full object-cover"
+                src={profileImageSrc}
+              />
             </div>
           </div>
         )}
@@ -52,19 +52,22 @@ const About: FC = memo(() => {
               {description}
             </p>
           </div>
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
             {aboutItems.map(({ label, text, Icon }, idx) => (
               <li
-                className="col-span-1 flex flex-col gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm transition hover:border-white/15 hover:bg-white/[0.06] sm:flex-row sm:items-start sm:gap-x-3"
+                className="col-span-1 flex items-start gap-x-3 border-l border-orange-400/40 pl-3"
                 key={idx}
               >
-                <div className="flex shrink-0 items-center gap-x-2 text-orange-300">
-                  {Icon && <Icon className="h-5 w-5" />}
+                {Icon ? (
+                  <Icon
+                    aria-hidden
+                    className="mt-0.5 h-5 w-5 shrink-0 text-orange-300"
+                  />
+                ) : null}
+                <div className="flex min-w-0 flex-col gap-0.5">
                   <span className="text-sm font-bold text-white">{label}</span>
+                  <span className="text-sm text-neutral-300">{text}</span>
                 </div>
-                <span className="text-sm text-neutral-300 sm:pt-0.5">
-                  {text}
-                </span>
               </li>
             ))}
           </ul>

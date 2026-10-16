@@ -12,7 +12,7 @@ const Resume: FC = memo(() => {
       className="relative border-t border-neutral-200/80 bg-gradient-to-b from-neutral-100 to-zinc-100"
       sectionId={SectionId.Resume}
     >
-      <div className="flex flex-col divide-y divide-neutral-200/90">
+      <div className="flex animate-fade-up flex-col divide-y divide-neutral-200/90">
         <ResumeSection title="Education">
           {education.map((item, index) => (
             <TimelineItem item={item} key={`${item.title}-${index}`} />

@@ -4,9 +4,9 @@ import {
   MapPinIcon,
 } from "@heroicons/react/24/outline";
 import classNames from "classnames";
-import { FC, memo, useMemo, useState, useEffect } from "react";
+import { FC, memo } from "react";
 
-import { contact, testimonial, SectionId } from "../../../data/data";
+import { contact, SectionId } from "../../../data/data";
 import { ContactType, ContactValue } from "../../../data/dataDef";
 import FacebookIcon from "../../Icon/FacebookIcon";
 import GithubIcon from "../../Icon/GithubIcon";
@@ -15,7 +15,6 @@ import LinkedInIcon from "../../Icon/LinkedInIcon";
 import TwitterIcon from "../../Icon/TwitterIcon";
 import Section from "../../Layout/Section";
 import ContactForm from "./ContactForm";
-import { getIsApple, getIsMobile } from "../../../config";
 import { shouldOpenExternally } from "../../../utils/externalLink";
 
 const ContactValueMap: Record<ContactType, ContactValue> = {
@@ -30,34 +29,19 @@ const ContactValueMap: Record<ContactType, ContactValue> = {
 };
 
 const Contact: FC = memo(() => {
-  const [parallaxEnabled, setParallaxEnabled] = useState(false);
-  // Mobile iOS doesn't allow background-fixed elements
-  useEffect(() => {
-    setParallaxEnabled(!(getIsMobile() && getIsApple()));
-  }, []);
-  const { imageSrc } = testimonial;
-
-  const resolveSrc = useMemo(() => {
-    if (!imageSrc) return undefined;
-    return typeof imageSrc === "string" ? imageSrc : imageSrc.src;
-  }, [imageSrc]);
-
   const { headerText, description, items } = contact;
   return (
     <Section noPadding sectionId={SectionId.Contact}>
-      <div
-        className={classNames(
-          "relative flex w-full items-center justify-center bg-cover bg-center px-4 py-16 md:py-24 lg:px-8",
-          parallaxEnabled && "bg-fixed",
-          { "bg-neutral-700": !imageSrc },
-        )}
-        style={imageSrc ? { backgroundImage: `url(${resolveSrc})` } : undefined}
-      >
+      <div className="relative flex w-full items-center justify-center overflow-hidden bg-neutral-950 px-4 py-16 md:py-24 lg:px-8">
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-br from-neutral-950/82 via-neutral-950/70 to-orange-950/45"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_20%_10%,rgba(251,146,60,0.18),transparent_55%),radial-gradient(ellipse_70%_50%_at_90%_80%,rgba(14,165,233,0.12),transparent_50%)]"
         />
-        <div className="relative z-10 mx-auto flex w-full max-w-screen-xl flex-col gap-y-8 px-0 sm:!w-[90%] lg:!w-4/5">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.06] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:2.5rem_2.5rem]"
+        />
+        <div className="relative z-10 mx-auto flex w-full max-w-screen-xl animate-fade-up flex-col gap-y-8 px-0 sm:!w-[90%] lg:!w-4/5">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:gap-8">
             <EnvelopeIcon className="hidden h-14 w-14 shrink-0 text-orange-200/90 md:block lg:h-16 lg:w-16" />
             <div className="flex flex-col gap-2">

@@ -8,7 +8,6 @@ import Hero from "../components/Sections/Hero";
 import Header from "../components/Sections/Header";
 import Portfolio from "../components/Sections/Portfolio";
 import Resume from "../components/Sections/Resume";
-import Testimonials from "../components/Sections/Testimonials";
 import { homePageMeta } from "../data/data";
 
 const Home: FC = memo(function Home() {
@@ -19,7 +18,6 @@ const Home: FC = memo(function Home() {
       <About />
       <Portfolio />
       <Resume />
-      <Testimonials />
       <Contact />
       <Footer />
     </Page>

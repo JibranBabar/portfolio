@@ -19,7 +19,6 @@ const Header: FC = memo(() => {
       SectionId.About,
       SectionId.Portfolio,
       SectionId.Resume,
-      SectionId.Testimonials,
       SectionId.Contact,
     ],
     [],

@@ -26,6 +26,10 @@ module.exports = {
             transform: 'translateY(0)',
           },
         },
+        'bounce-soft': {
+          '0%, 100%': {transform: 'translateY(0)'},
+          '50%': {transform: 'translateY(6px)'},
+        },
         typing: {
           '0%, 100%': {width: '0%'},
           '30%, 70%': {width: '100%'},
@@ -48,6 +52,7 @@ module.exports = {
       },
       animation: {
         'fade-up': 'fade-up 0.65s ease-out both',
+        'bounce-soft': 'bounce-soft 1.8s ease-in-out infinite',
       },
       screens: {
         touch: {raw: 'only screen and (pointer: coarse)'},

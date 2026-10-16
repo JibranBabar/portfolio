@@ -1,4 +1,4 @@
-import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
+import { ArrowTopRightOnSquareIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 import classNames from "classnames";
 import Image from "next/image";
 import {
@@ -7,12 +7,13 @@ import {
   MouseEvent,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 
 import { getIsMobile } from "../../config";
-import { portfolioItems, SectionId } from "../../data/data";
+import { CONTACT_INBOX_EMAIL, portfolioItems, SectionId } from "../../data/data";
 import { PortfolioItem } from "../../data/dataDef";
 import useDetectOutsideClick from "../../hooks/useDetectOutsideClick";
 import { shouldOpenExternally } from "../../utils/externalLink";
@@ -31,7 +32,7 @@ const Portfolio: FC = memo(() => {
       className="relative border-t border-white/5 bg-gradient-to-b from-neutral-900 to-neutral-800"
       sectionId={SectionId.Portfolio}
     >
-      <div className="flex flex-col gap-y-10">
+      <div className="flex animate-fade-up flex-col gap-y-10">
         <div className="flex flex-col items-center gap-y-3 text-center">
           <p className="font-display text-xs font-semibold uppercase tracking-[0.3em] text-orange-300/90">
             Portfolio
@@ -41,8 +42,8 @@ const Portfolio: FC = memo(() => {
           </h2>
         </div>
         <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-neutral-400 sm:text-base">
-          Live products and client work. Entries without a public link are
-          private or under NDA—full case studies and demos available on request.
+          Live products and client work. Private or NDA projects link to a demo
+          request email—happy to walk through details under NDA.
         </p>
         <div className="flex flex-col gap-y-8">
           <PortfolioGroup items={websiteProjects} title="Websites & platforms" />
@@ -74,7 +75,7 @@ const PortfolioGroup: FC<{ title: string; items: PortfolioItem[] }> = memo(
               <div className="pb-6" key={`${itemTitle}-${index}`}>
                 <div
                   className={classNames(
-                    "group relative h-max w-full overflow-hidden rounded-xl border border-white/10 shadow-card ring-1 ring-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-orange-400/30 hover:shadow-glow",
+                    "group relative h-max w-full overflow-hidden rounded-xl border border-white/10 shadow-card ring-1 ring-black/20 transition duration-300 hover:-translate-y-1 hover:border-orange-400/30 hover:shadow-glow",
                   )}
                 >
                   <Image
@@ -99,6 +100,13 @@ PortfolioGroup.displayName = "PortfolioGroup";
 const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
   ({ item: { url, title, description, tech } }) => {
     const hasExternalProjectUrl = shouldOpenExternally(url);
+    const demoMailto = useMemo(() => {
+      const subject = `Demo request: ${title}`;
+      const body = `Hi Jibran,\n\nI'd like a walkthrough of ${title}.\n\nThanks`;
+      return `mailto:${CONTACT_INBOX_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }, [title]);
+    const href = hasExternalProjectUrl ? url : demoMailto;
+
     const [mobile, setMobile] = useState(false);
     const [showOverlay, setShowOverlay] = useState(false);
     const linkRef = useRef<HTMLAnchorElement>(null);
@@ -115,13 +123,9 @@ const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
         if (mobile && !showOverlay) {
           event.preventDefault();
           setShowOverlay((previous) => !previous);
-          return;
-        }
-        if (!hasExternalProjectUrl) {
-          event.preventDefault();
         }
       },
-      [mobile, showOverlay, hasExternalProjectUrl],
+      [mobile, showOverlay],
     );
 
     return (
@@ -129,14 +133,14 @@ const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
         aria-label={
           hasExternalProjectUrl
             ? `Open project: ${title}`
-            : `${title} — case study on request`
+            : `Request demo: ${title}`
         }
         className={classNames(
           "absolute inset-0 h-full w-full bg-gray-900 transition-all duration-300",
           { "opacity-0 hover:opacity-90": !mobile },
           showOverlay ? "opacity-90" : "opacity-0",
         )}
-        href={hasExternalProjectUrl ? url : "#"}
+        href={href}
         onClick={handleItemClick}
         ref={linkRef}
         rel={hasExternalProjectUrl ? "noopener noreferrer" : undefined}
@@ -152,7 +156,7 @@ const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
                 </span>
               ) : (
                 <span className="shrink-0 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-200">
-                  On request
+                  Demo
                 </span>
               )}
             </div>
@@ -172,7 +176,12 @@ const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
           </div>
           {hasExternalProjectUrl ? (
             <ArrowTopRightOnSquareIcon className="absolute bottom-2 right-2 h-4 w-4 shrink-0 text-white" />
-          ) : null}
+          ) : (
+            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 text-[10px] font-medium text-orange-200 sm:text-xs">
+              <EnvelopeIcon className="h-3.5 w-3.5" />
+              Request demo
+            </span>
+          )}
         </div>
       </a>
     );

@@ -75,7 +75,7 @@ const Hero: FC = memo(() => {
         <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center">
           <a
             aria-label="Scroll to about section"
-            className="rounded-full border border-white/20 bg-white/90 p-1.5 text-neutral-900 shadow-lg shadow-black/20 backdrop-blur-sm transition hover:border-white hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:p-2"
+            className="animate-bounce-soft rounded-full border border-white/20 bg-white/90 p-1.5 text-neutral-900 shadow-lg shadow-black/20 backdrop-blur-sm transition hover:border-white hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:p-2"
             href={`/#${SectionId.About}`}
           >
             <ChevronDownIcon aria-hidden className="h-5 w-5 sm:h-6 sm:w-6" />
