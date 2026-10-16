@@ -2,7 +2,7 @@ import {
   AcademicCapIcon,
   ArrowDownTrayIcon,
   BuildingOffice2Icon,
-  CalendarIcon,
+  ClockIcon,
   FlagIcon,
   MapIcon,
   SparklesIcon,
@@ -14,17 +14,16 @@ import LinkedInIcon from "../components/Icon/LinkedInIcon";
 import StackOverflowIcon from "../components/Icon/StackOverflowIcon";
 import TwitterIcon from "../components/Icon/TwitterIcon";
 import heroImage from "../images/header-background.png";
-import porfolioImage1 from "../images/portfolio/portfolio-1.jpg";
-import porfolioImage2 from "../images/portfolio/portfolio-2.jpg";
-import porfolioImage3 from "../images/portfolio/portfolio-3.jpg";
-import porfolioImage4 from "../images/portfolio/portfolio-4.jpg";
-import porfolioImage5 from "../images/portfolio/portfolio-5.jpg";
-import porfolioImage6 from "../images/portfolio/portfolio-6.jpg";
-// import porfolioImage7 from '../images/portfolio/portfolio-7.jpg';
-// import porfolioImage8 from '../images/portfolio/portfolio-8.jpg';
-// import porfolioImage9 from '../images/portfolio/portfolio-9.jpg';
-// import porfolioImage10 from '../images/portfolio/portfolio-10.jpg';
-// import porfolioImage11 from '../images/portfolio/portfolio-11.jpg';
+import portfolioImage1 from "../images/portfolio/portfolio-1.jpg";
+import portfolioImage2 from "../images/portfolio/portfolio-2.jpg";
+import portfolioImage3 from "../images/portfolio/portfolio-3.jpg";
+import portfolioImage4 from "../images/portfolio/portfolio-4.jpg";
+import portfolioImage5 from "../images/portfolio/portfolio-5.jpg";
+import portfolioImage6 from "../images/portfolio/portfolio-6.jpg";
+import portfolioImage7 from "../images/portfolio/portfolio-7.jpg";
+import portfolioImage8 from "../images/portfolio/portfolio-8.jpg";
+import portfolioImage9 from "../images/portfolio/portfolio-9.jpg";
+import portfolioImage10 from "../images/portfolio/portfolio-10.jpg";
 import profilepic from "../images/profilepic.jpg";
 import testimonialImage from "../images/testimonial.webp";
 import {
@@ -44,9 +43,9 @@ import {
  * Page meta data
  */
 export const homePageMeta: HomepageMeta = {
-  title: "Jibran Babar · Software Engineer",
+  title: "Muhammad Jibran Babar · Senior Software Engineer",
   description:
-    "Full-stack software engineer focused on Node.js backends, Next.js web apps, and mobile (React Native & Flutter) for Android and iOS.",
+    "Senior full-stack engineer with 4+ years building web & mobile apps, REST APIs, SaaS platforms, and cloud solutions. Node.js, NestJS, React, Next.js, and more.",
   ogImageUrl: "/og.png",
   twitterCardType: "summary_large_image",
   twitterSite: "@MJibranBabar",
@@ -63,7 +62,6 @@ export const SectionId = {
   Portfolio: "portfolio",
   Resume: "resume",
   Skills: "skills",
-  Stats: "stats",
   Testimonials: "testimonials",
 } as const;
 
@@ -78,23 +76,17 @@ export const heroData: Hero = {
   description: (
     <>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        Full-stack engineer building{" "}
-        <strong className="text-stone-100">
-          backends, APIs, and web experiences
-        </strong>{" "}
-        with <strong className="text-stone-100">Node.js</strong>,{" "}
-        <strong className="text-stone-100">Next.js</strong>, and modern
-        JavaScript tooling—plus{" "}
-        <strong className="text-stone-100">mobile apps</strong> using{" "}
-        <strong className="text-stone-100">React Native</strong> &{" "}
-        <strong className="text-stone-100">Flutter</strong> targeting{" "}
-        <strong className="text-stone-100">Android</strong> &{" "}
-        <strong className="text-stone-100">iOS</strong>.
+        Senior Software Engineer &amp; Full-Stack Developer with{" "}
+        <strong className="text-stone-100">4+ years</strong> building web and
+        mobile products, REST APIs, SaaS platforms, and cloud solutions—currently
+        at <strong className="text-stone-100">Sharks Stack</strong>.
       </p>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I ship maintainable solutions, collaborate well across teams, and care
-        about performance, clarity, and user experience—from API design to App
-        Store–ready builds.
+        I work across{" "}
+        <strong className="text-stone-100">Node.js / NestJS</strong>,{" "}
+        <strong className="text-stone-100">React / Next.js</strong>, and mobile
+        with <strong className="text-stone-100">React Native</strong>—plus
+        payments, auth, and third-party integrations from API to production.
       </p>
     </>
   ),
@@ -118,153 +110,220 @@ export const heroData: Hero = {
  */
 export const aboutData: About = {
   profileImageSrc: profilepic,
-  description: `Software engineer focused on pragmatic delivery across web and mobile. I collaborate in fast-paced environments, communicate clearly with stakeholders, and leverage strong fundamentals in APIs, frontend architecture, React Native / Flutter builds, and cloud-ready backends.`,
+  description: `Senior Software Engineer focused on pragmatic delivery across web, mobile, and backends. I build full-stack applications, REST APIs, microservices, and cloud-ready systems—collaborating with clients and engineering teams on architecture, reviews, and production support.`,
   aboutItems: [
     { label: "Location", text: "Lahore, Pakistan", Icon: MapIcon },
-    { label: "Age", text: "25", Icon: CalendarIcon },
+    { label: "Timezone", text: "PKT (UTC+5) · open to remote", Icon: ClockIcon },
     { label: "Nationality", text: "Pakistani", Icon: FlagIcon },
     {
       label: "Interests",
       text: "Motorcycles, Muay Thai, music",
       Icon: SparklesIcon,
     },
-    { label: "Study", text: "University of South Asia", Icon: AcademicCapIcon },
+    {
+      label: "Study",
+      text: "BCS · University of South Asia",
+      Icon: AcademicCapIcon,
+    },
     {
       label: "Employment",
-      text: "Zweidevs Pvt Ltd",
+      text: "Sharks Stack",
       Icon: BuildingOffice2Icon,
     },
   ],
 };
 
 /**
- * Skills section
+ * Skills section — chips (no subjective skill bars)
  */
 export const skills: SkillGroup[] = [
   {
-    name: "Mobile development (Android & iOS)",
+    name: "Languages",
+    skills: ["JavaScript", "TypeScript", "Python", "PHP"],
+  },
+  {
+    name: "Backend",
     skills: [
-      { name: "React Native", level: 8 },
-      { name: "Flutter", level: 7 },
-      { name: "Android (native tooling & stores)", level: 7 },
-      { name: "iOS (native tooling & stores)", level: 7 },
-      { name: "REST / GraphQL for mobile clients", level: 8 },
+      "Node.js",
+      "NestJS",
+      "Express.js",
+      "Fastify",
+      "Laravel",
+      "Django",
+      "FastAPI",
     ],
   },
   {
-    name: "Web & frontend",
+    name: "Frontend / Mobile",
+    skills: ["React", "Next.js", "React Native", "Flutter"],
+  },
+  {
+    name: "Cloud / DevOps",
     skills: [
-      { name: "Next.js", level: 8 },
-      { name: "React", level: 8 },
-      { name: "TypeScript", level: 8 },
-      { name: "JavaScript", level: 8 },
-      { name: "HTML & CSS / Tailwind", level: 8 },
-      { name: "GraphQL", level: 6 },
+      "AWS",
+      "GCP",
+      "Docker",
+      "CI/CD",
+      "Vercel",
+      "Railway",
+      "Render",
+      "Microservices",
     ],
   },
   {
-    name: "Backend development",
+    name: "Databases",
     skills: [
-      { name: "Node.js", level: 8 },
-      { name: "Laravel", level: 6 },
-      { name: "Python", level: 5 },
-      { name: "REST APIs & integrations", level: 8 },
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "MS SQL",
+      "Firebase / Firestore",
     ],
   },
   {
-    name: "Databases, cloud & tooling",
+    name: "APIs / Engineering",
     skills: [
-      { name: "MongoDB", level: 8 },
-      { name: "MySQL", level: 8 },
-      { name: "NoSQL concepts", level: 7 },
-      { name: "Firebase", level: 6 },
-      { name: "AWS", level: 6 },
-      { name: "Git / GitHub", level: 8 },
+      "REST APIs",
+      "Google APIs",
+      "Payment gateways",
+      "Webhooks",
+      "System design",
+      "Git",
+      "Agile",
+    ],
+  },
+  {
+    name: "AI / Tools",
+    skills: [
+      "AI agents",
+      "AI automation",
+      "Claude",
+      "Cursor",
+      "Postman",
+      "Linux",
     ],
   },
 ];
 
 /**
- * Portfolio section
+ * Portfolio section — full set (CV selected projects + additional client work)
  */
 export const portfolioItems: PortfolioItem[] = [
+  {
+    title: "Blockcircle",
+    description:
+      "Crypto analytics platform for market analysis and trading insights—backend services and cloud deployment on AWS.",
+    url: "https://blockcircle.com/",
+    image: portfolioImage7,
+    projectType: "website",
+    tech: ["Node.js", "Express.js", "AWS"],
+  },
+  {
+    title: "CC Connect / CC360",
+    description:
+      "Enterprise intranet for communication, user management, and organizational workflows.",
+    url: "https://cc360.io/",
+    image: portfolioImage8,
+    projectType: "website",
+    tech: ["Full-stack", "Web"],
+  },
   {
     title: "Aggadoo",
     description:
       "Trip planning companion: itineraries, destinations, and local discovery—focused on usability and scalable content delivery.",
     url: "https://aggadoo.com",
-    image: porfolioImage4,
+    image: portfolioImage4,
     projectType: "website",
+    tech: ["Next.js", "Web"],
   },
   {
     title: "Calling All Kids",
     description:
       "Programs for children emphasizing confidence and communication—with a registration-friendly caregiver-facing web presence.",
     url: "https://callingallkidstoo.com/",
-    image: porfolioImage3,
+    image: portfolioImage3,
     projectType: "website",
+    tech: ["Web"],
+  },
+  {
+    title: "Transport 24/7",
+    description:
+      "Transport and ride management platform with mobile workflows and scalable APIs.",
+    url: "#",
+    image: portfolioImage9,
+    projectType: "mobile",
+    tech: ["Node.js", "React Native", "MongoDB"],
+  },
+  {
+    title: "NeverLeft",
+    description:
+      "Digital cloakroom and event management platform for nightlife and entertainment venues.",
+    url: "#",
+    image: portfolioImage1,
+    projectType: "mobile",
+    tech: ["Node.js", "MongoDB", "React Native"],
+  },
+  {
+    title: "Telemedicine",
+    description:
+      "Healthcare platform supporting consultations, patient management, and secure communication.",
+    url: "#",
+    image: portfolioImage10,
+    projectType: "website",
+    tech: ["Node.js", "React", "MongoDB"],
   },
   {
     title: "Reality Walk of USA",
     description:
-      "Location and narrative-heavy site experience—public URL pending; detailed walkthrough on request.",
+      "Location and narrative-heavy site experience—detailed walkthrough available on request.",
     url: "#",
-    image: porfolioImage5,
+    image: portfolioImage5,
     projectType: "website",
+    tech: ["Web"],
   },
   {
     title: "Voice Assistance",
     description:
-      "Voice-led interaction patterns (mobile)—flows, tooling, and store-readiness summarized on request under NDA where applicable.",
+      "Voice-led interaction patterns on mobile—flows, tooling, and store-readiness summarized on request (NDA where applicable).",
     url: "#",
-    image: porfolioImage6,
+    image: portfolioImage6,
     projectType: "mobile",
-  },
-  {
-    title: "Never Left",
-    description:
-      "Mobile product work—architecture, KPIs, and store assets available under NDA; happy to demo for serious inquiries.",
-    url: "#",
-    image: porfolioImage1,
-    projectType: "mobile",
+    tech: ["Mobile", "Voice"],
   },
   {
     title: "Plodding Isles",
     description:
-      "Cross-platform UX and release cadence—design notes and build artifacts available upon request.",
+      "Cross-platform mobile UX and release cadence—design notes and build artifacts available upon request.",
     url: "#",
-    image: porfolioImage2,
+    image: portfolioImage2,
     projectType: "mobile",
+    tech: ["Mobile", "Cross-platform"],
   },
 ];
 
 /**
- * Resume section -- TODO: Standardize resume contact format or offer MDX
+ * Resume — full history (CV is one page; site keeps earlier roles too)
  */
 export const education: TimelineItem[] = [
   {
-    date: "January 2023",
-    location: "University of South Asia",
+    date: "2019 – 2023",
+    location: "University of South Asia, Lahore",
     title: "Bachelor of Computer Science",
     content: (
       <p>
-        At the University of South Asia, I pursued a Bachelor of Computer
-        Science degree. This educational journey has equipped me with valuable
-        knowledge and skills to excel in the field of computer science and
-        technology, providing a strong foundation for my future career.
+        Completed a BCS focused on software engineering fundamentals, data
+        structures, and applied project work that led into full-stack roles.
       </p>
     ),
   },
   {
-    date: "September 2018",
+    date: "2017 – 2019",
     location: "Govt M.A.O College, Lahore",
     title: "ICS",
     content: (
       <p>
-        While attending Government M.A.O College in Lahore, I completed my
-        Intermediate in Computer Science (ICS). This educational experience
-        enhanced my understanding of computer science and paved the way for my
-        academic and professional growth.
+        Intermediate in Computer Science—foundation in programming and computing
+        before university.
       </p>
     ),
   },
@@ -272,29 +331,64 @@ export const education: TimelineItem[] = [
 
 export const experience: TimelineItem[] = [
   {
-    date: "June 2023 - Present",
-    location: "Zweidevs Pvt Ltd",
-    title: "Software Engineer",
+    date: "Jul 2025 – Present",
+    location: "Sharks Stack · Remote",
+    title: "Senior Software Engineer",
     content: (
-      <p>
-        Full-stack contributor since June 2023: REST/GraphQL services, Next.js
-        and React dashboards, integrations, and collaborative delivery alongside
-        design and QA. Experience shipping features that span web clients and
-        mobile app surfaces consuming the same backends.
-      </p>
+      <ul className="list-disc space-y-2 pl-5 text-left">
+        <li>
+          Build full-stack applications, backend services, REST APIs,
+          microservices, and cloud solutions with Node.js, NestJS, Express.js,
+          React, Next.js, and Python.
+        </li>
+        <li>
+          Integrate payment gateways, third-party APIs, authentication, cloud
+          services, webhooks, and automated workflows.
+        </li>
+        <li>
+          Collaborate with clients and engineering teams on system architecture,
+          requirements, code reviews, delivery, and production support.
+        </li>
+      </ul>
     ),
   },
   {
-    date: "June 2022 - July 2023",
-    location: "Jinnbyte Pvt Ltd",
+    date: "Jul 2023 – Jun 2025",
+    location: "Zweidevs · Lahore, Pakistan",
+    title: "Software Engineer",
+    content: (
+      <ul className="list-disc space-y-2 pl-5 text-left">
+        <li>
+          Developed full-stack applications and REST APIs using Node.js, NestJS,
+          Express.js, Laravel, and React.
+        </li>
+        <li>
+          Designed and optimized MongoDB, PostgreSQL, and MS SQL schemas and
+          queries for performance and reliability.
+        </li>
+        <li>
+          Integrated payment gateways, authentication, cloud storage, messaging
+          services, and third-party APIs; supported deployments and production
+          systems.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    date: "Jun 2022 – Jul 2023",
+    location: "Jinnbyte Pvt Ltd · Lahore, Pakistan",
     title: "Junior Backend Developer",
     content: (
-      <p>
-        Maintained Laravel and Node-backed services: bug fixes, feature work,
-        database migrations, and API consumption by web/mobile clients—building
-        a strong foundation before moving into broader full-stack
-        responsibilities.
-      </p>
+      <ul className="list-disc space-y-2 pl-5 text-left">
+        <li>
+          Maintained Laravel and Node-backed services: bug fixes, feature work,
+          database migrations, and APIs consumed by web and mobile clients.
+        </li>
+        <li>
+          Built a strong foundation in backend delivery before moving into
+          broader full-stack and senior responsibilities.
+        </li>
+      </ul>
     ),
   },
 ];
@@ -306,16 +400,16 @@ export const testimonial: TestimonialSection = {
   imageSrc: testimonialImage,
   testimonials: [
     {
-      name: "Engineering lead · client engagement (NDA)",
-      text: "Strong ownership on ambiguous requirements across web & mobile integrations. Reliable on delivery dates, proactively surfaces risks early, and leaves codebases easier to evolve than before.",
+      name: "Engineering lead · client engagement",
+      text: "Strong ownership on ambiguous requirements across web and mobile integrations. Reliable on delivery dates, surfaces risks early, and leaves codebases easier to evolve.",
     },
     {
       name: "Product manager · B2C launch",
-      text: "Great partner for shipping iterative releases: clear demos, pragmatic trade-offs, and consistent alignment between engineering execution and roadmap outcomes rather than chasing perfection for its own sake.",
+      text: "Clear demos, pragmatic trade-offs, and consistent alignment between engineering execution and roadmap outcomes—especially around APIs and store-bound mobile releases.",
     },
     {
       name: "Founder · early-stage SaaS",
-      text: "Provided API stabilization, web onboarding polish, and store-bound mobile tweaks. Documentation and handoff made it painless for contractors who joined afterward.",
+      text: "Stabilized APIs, polished web onboarding, and shipped mobile tweaks under tight timelines. Documentation and handoff made it easy for contractors who joined afterward.",
     },
   ],
 };
@@ -323,11 +417,10 @@ export const testimonial: TestimonialSection = {
 /**
  * Contact section
  */
-
 export const contact: ContactSection = {
   headerText: "Let’s talk",
   description:
-    "Open to selective freelance, contract, or full-time opportunities in web & mobile engineering. Prefer email with a brief project overview and timeline—I typically reply within two business days.",
+    "Open to selective freelance, contract, or full-time opportunities in web & mobile engineering. Prefer a short project overview and timeline—I typically reply within two business days.",
   items: [
     {
       type: ContactType.Email,
@@ -335,19 +428,29 @@ export const contact: ContactSection = {
       href: "mailto:jibranbabar67@gmail.com",
     },
     {
-      type: ContactType.Location,
-      text: "Lahore, Pakistan",
-      href: "https://www.google.com/maps/search/?api=1&query=Johar+Town%2C+Lahore%2C+Pakistan",
+      type: ContactType.Phone,
+      text: "+92 333 4926760",
+      href: "tel:+923334926760",
     },
     {
-      type: ContactType.Instagram,
-      text: "@muhammadjibranofficial",
-      href: "https://www.instagram.com/muhammadjibranofficial",
+      type: ContactType.Location,
+      text: "Lahore, Pakistan",
+      href: "https://www.google.com/maps/search/?api=1&query=Lahore%2C+Pakistan",
     },
     {
       type: ContactType.Github,
       text: "JibranBabar",
       href: "https://github.com/JibranBabar",
+    },
+    {
+      type: ContactType.LinkedIn,
+      text: "jibranbabar",
+      href: "https://www.linkedin.com/in/jibranbabar/",
+    },
+    {
+      type: ContactType.Instagram,
+      text: "@muhammadjibranofficial",
+      href: "https://www.instagram.com/muhammadjibranofficial",
     },
   ],
 };

@@ -67,15 +67,9 @@ export interface Stat {
  * Skills section
  */
 
-export interface Skill {
-  name: string;
-  level: number;
-  max?: number;
-}
-
 export interface SkillGroup {
   name: string;
-  skills: Skill[];
+  skills: string[];
 }
 
 /**
@@ -87,6 +81,8 @@ export interface PortfolioItem {
   url: string;
   image: string | StaticImageData;
   projectType: "mobile" | "website";
+  /** Stack / tags shown on the project card */
+  tech?: string[];
 }
 
 /**

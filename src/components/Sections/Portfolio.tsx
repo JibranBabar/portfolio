@@ -41,12 +41,12 @@ const Portfolio: FC = memo(() => {
           </h2>
         </div>
         <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-neutral-400 sm:text-base">
-          Live products and client work; entries without a public link include a
-          short summary—full case studies and demos are available on request.
+          Live products and client work. Entries without a public link are
+          private or under NDA—full case studies and demos available on request.
         </p>
         <div className="flex flex-col gap-y-8">
-          <PortfolioGroup items={mobileProjects} title="Mobile Apps" />
-          <PortfolioGroup items={websiteProjects} title="Websites" />
+          <PortfolioGroup items={websiteProjects} title="Websites & platforms" />
+          <PortfolioGroup items={mobileProjects} title="Mobile apps" />
         </div>
       </div>
     </Section>
@@ -97,7 +97,7 @@ const PortfolioGroup: FC<{ title: string; items: PortfolioItem[] }> = memo(
 PortfolioGroup.displayName = "PortfolioGroup";
 
 const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
-  ({ item: { url, title, description } }) => {
+  ({ item: { url, title, description, tech } }) => {
     const hasExternalProjectUrl = shouldOpenExternally(url);
     const [mobile, setMobile] = useState(false);
     const [showOverlay, setShowOverlay] = useState(false);
@@ -129,12 +129,12 @@ const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
         aria-label={
           hasExternalProjectUrl
             ? `Open project: ${title}`
-            : `${title} (link coming soon)`
+            : `${title} — case study on request`
         }
         className={classNames(
-          "absolute inset-0 h-full w-full  bg-gray-900 transition-all duration-300",
-          { "opacity-0 hover:opacity-80": !mobile },
-          showOverlay ? "opacity-80" : "opacity-0",
+          "absolute inset-0 h-full w-full bg-gray-900 transition-all duration-300",
+          { "opacity-0 hover:opacity-90": !mobile },
+          showOverlay ? "opacity-90" : "opacity-0",
         )}
         href={hasExternalProjectUrl ? url : "#"}
         onClick={handleItemClick}
@@ -142,17 +142,36 @@ const ItemOverlay: FC<{ item: PortfolioItem }> = memo(
         rel={hasExternalProjectUrl ? "noopener noreferrer" : undefined}
         target={hasExternalProjectUrl ? "_blank" : undefined}
       >
-        <div className="relative h-full w-full p-4">
-          <div className="flex h-full w-full flex-col gap-y-2 overflow-y-auto overscroll-contain">
-            <h2 className="text-center font-bold text-white opacity-100">
-              {title}
-            </h2>
-            <p className="text-xs text-white opacity-100 sm:text-sm">
-              {description}
-            </p>
+        <div className="relative flex h-full w-full flex-col justify-between gap-2 p-4">
+          <div className="flex flex-col gap-y-2 overflow-y-auto overscroll-contain">
+            <div className="flex items-start justify-between gap-2">
+              <h2 className="font-bold text-white">{title}</h2>
+              {hasExternalProjectUrl ? (
+                <span className="shrink-0 rounded-full bg-orange-500/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                  Live
+                </span>
+              ) : (
+                <span className="shrink-0 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-200">
+                  On request
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-white sm:text-sm">{description}</p>
+            {tech?.length ? (
+              <ul className="mt-1 flex flex-wrap gap-1.5">
+                {tech.map((tag) => (
+                  <li
+                    className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] text-neutral-100 sm:text-xs"
+                    key={tag}
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
           {hasExternalProjectUrl ? (
-            <ArrowTopRightOnSquareIcon className="absolute bottom-1 right-1 h-4 w-4 shrink-0 text-white sm:bottom-2 sm:right-2" />
+            <ArrowTopRightOnSquareIcon className="absolute bottom-2 right-2 h-4 w-4 shrink-0 text-white" />
           ) : null}
         </div>
       </a>

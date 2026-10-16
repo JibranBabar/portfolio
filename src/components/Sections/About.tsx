@@ -28,7 +28,7 @@ const About: FC = memo(() => {
               <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-orange-400/60 to-sky-500/40 opacity-80 blur-sm" />
               <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/10 shadow-card ring-1 ring-white/10">
                 <Image
-                  alt="about-me-image"
+                  alt="Muhammad Jibran Babar"
                   className="h-full w-full object-cover"
                   src={profileImageSrc}
                 />

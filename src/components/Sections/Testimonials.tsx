@@ -130,11 +130,13 @@ const Testimonials: FC = memo(() => {
                 );
               })}
             </div>
-            <div className="flex gap-x-4">
+            <div className="flex gap-x-4" role="tablist" aria-label="Testimonials">
               {[...Array(testimonials.length)].map((_, index) => {
                 const isActive = index === activeIndex;
                 return (
                   <button
+                    aria-label={`Show recommendation ${index + 1}`}
+                    aria-selected={isActive}
                     className={classNames(
                       "h-3 w-3 rounded-full transition-all duration-500 sm:h-4 sm:w-4",
                       isActive
@@ -144,7 +146,9 @@ const Testimonials: FC = memo(() => {
                     disabled={isActive}
                     key={`select-button-${index}`}
                     onClick={setTestimonial(index)}
-                  ></button>
+                    role="tab"
+                    type="button"
+                  />
                 );
               })}
             </div>

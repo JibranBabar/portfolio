@@ -1,5 +1,6 @@
 import classNames from "classnames";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { FC, memo, useCallback, useMemo, useState } from "react";
 
 import { HEADER_NAV_ELEMENT_ID } from "../../config";
@@ -16,8 +17,8 @@ const Header: FC = memo(() => {
   const navSections = useMemo(
     () => [
       SectionId.About,
-      SectionId.Resume,
       SectionId.Portfolio,
+      SectionId.Resume,
       SectionId.Testimonials,
       SectionId.Contact,
     ],
@@ -57,16 +58,24 @@ const DesktopNav: FC<{
       className="fixed top-0 z-50 hidden w-full border-b border-white/5 bg-neutral-950/55 p-4 shadow-sm shadow-black/20 backdrop-blur-md sm:block"
       id={HEADER_NAV_ELEMENT_ID}
     >
-      <nav className="flex justify-center gap-x-8">
-        {navSections.map((section) => (
-          <NavItem
-            activeClass={activeClass}
-            current={section === currentSection}
-            inactiveClass={inactiveClass}
-            key={section}
-            section={section}
-          />
-        ))}
+      <nav className="mx-auto flex max-w-screen-xl items-center justify-between gap-x-6 px-2 lg:px-4">
+        <Link
+          className="shrink-0 font-display text-sm font-bold tracking-tight text-white transition hover:text-orange-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:text-base"
+          href={`/#${SectionId.Hero}`}
+        >
+          Jibran Babar
+        </Link>
+        <div className="flex flex-wrap justify-end gap-x-6 gap-y-1">
+          {navSections.map((section) => (
+            <NavItem
+              activeClass={activeClass}
+              current={section === currentSection}
+              inactiveClass={inactiveClass}
+              key={section}
+              section={section}
+            />
+          ))}
+        </div>
       </nav>
     </header>
   );

@@ -52,6 +52,9 @@ const MobileNav: FC<{
           transition
         >
           <nav className="mt-5 flex flex-col gap-y-2 px-2">
+            <p className="mb-2 px-2 font-display text-sm font-bold tracking-tight text-white">
+              Jibran Babar
+            </p>
             {navSections.map((section) => (
               <NavItem
                 activeClass={activeClass}

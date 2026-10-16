@@ -103,7 +103,7 @@ const ContactForm: FC = memo(() => {
             break;
           default:
             setErrorMessage(
-              "Could not submit the form. Configure Resend / Formspree (see README) or use Email below.",
+              "Could not submit the form. Please email me directly using the address on this page.",
             );
         }
       } catch {
@@ -124,11 +124,8 @@ const ContactForm: FC = memo(() => {
       onSubmit={handleSendMessage}
     >
       <p className="text-xs leading-relaxed text-neutral-400">
-        Submits to <span className="text-neutral-300">/api/contact</span>.
-        Backend email is optional (
-        <span className="text-neutral-300">Resend</span> or{" "}
-        <span className="text-neutral-300">Formspree</span>). If unset, opens
-        your mail app.
+        Send a short note with your project overview and timeline. If the form
+        cannot deliver, your mail app will open as a fallback.
       </p>
       <input
         className={inputClasses}

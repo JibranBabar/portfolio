@@ -25,10 +25,8 @@ const Resume: FC = memo(() => {
         </ResumeSection>
         <ResumeSection title="Skills">
           <p className="pb-8 text-neutral-700">
-            Snapshot of tooling I use regularly—weighted toward recent
-            production work (web APIs, Next.js, React Native, Flutter, and
-            ship-to-store mobile flows). Levels are illustrative; happy to
-            refine in conversation.
+            Stack I use in production across backends, web, mobile, cloud, and
+            AI tooling—grouped by domain from recent delivery work.
           </p>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {skills.map((skillgroup, index) => (

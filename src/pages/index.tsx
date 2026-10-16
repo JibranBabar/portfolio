@@ -17,8 +17,8 @@ const Home: FC = memo(function Home() {
       <Header />
       <Hero />
       <About />
-      <Resume />
       <Portfolio />
+      <Resume />
       <Testimonials />
       <Contact />
       <Footer />

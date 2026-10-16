@@ -14,7 +14,7 @@ const Hero: FC = memo(() => {
     <Section noPadding sectionId={SectionId.Hero}>
       <div className="relative flex h-screen w-full items-center justify-center overflow-hidden">
         <Image
-          alt={`${name}-image`}
+          alt=""
           className="absolute z-0 h-full w-full object-cover brightness-[0.45] saturate-[1.05]"
           placeholder="blur"
           priority
@@ -40,7 +40,7 @@ const Hero: FC = memo(() => {
         <div className="z-10 mx-auto max-w-screen-xl px-4 lg:px-6">
           <div className="flex animate-fade-up flex-col items-center gap-y-7 rounded-2xl border border-white/10 bg-neutral-950/35 p-8 text-center shadow-card shadow-glow ring-1 ring-white/10 backdrop-blur-xl sm:p-10">
             <p className="font-display text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-orange-200/95 sm:text-xs">
-              Software engineer · Web &amp; mobile
+              Senior software engineer · Web &amp; mobile
             </p>
             <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-7xl lg:tracking-tighter">
               {name}
@@ -74,10 +74,11 @@ const Hero: FC = memo(() => {
         </div>
         <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center">
           <a
+            aria-label="Scroll to about section"
             className="rounded-full border border-white/20 bg-white/90 p-1.5 text-neutral-900 shadow-lg shadow-black/20 backdrop-blur-sm transition hover:border-white hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 sm:p-2"
             href={`/#${SectionId.About}`}
           >
-            <ChevronDownIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+            <ChevronDownIcon aria-hidden className="h-5 w-5 sm:h-6 sm:w-6" />
           </a>
         </div>
       </div>
